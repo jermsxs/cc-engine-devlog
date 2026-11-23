@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="45" text-anchor="middle" fill="#c8c8c8">Swaying cascades take turns: one is redrawn each frame</text>
+<text x="207" y="100" text-anchor="middle" fill="#8a8a84">frame 1</text>
+<text x="292" y="100" text-anchor="middle" fill="#8a8a84">frame 2</text>
+<text x="377" y="100" text-anchor="middle" fill="#8a8a84">frame 3</text>
+<text x="462" y="100" text-anchor="middle" fill="#8a8a84">frame 4</text>
+<text x="547" y="100" text-anchor="middle" fill="#8a8a84">frame 5</text>
+<text x="632" y="100" text-anchor="middle" fill="#8a8a84">frame 6</text>
+<text x="40" y="146" fill="#c8c8c8">Cascade 0</text>
+<rect x="170" y="120" width="75" height="40" fill="#d9c591"/><text x="207" y="146" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<rect x="255" y="120" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="292" y="146" text-anchor="middle" fill="#8a8a84">kept</text>
+<rect x="340" y="120" width="75" height="40" fill="#d9c591"/><text x="377" y="146" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<rect x="425" y="120" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="462" y="146" text-anchor="middle" fill="#8a8a84">kept</text>
+<rect x="510" y="120" width="75" height="40" fill="#d9c591"/><text x="547" y="146" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<rect x="595" y="120" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="632" y="146" text-anchor="middle" fill="#8a8a84">kept</text>
+<text x="40" y="216" fill="#c8c8c8">Cascade 1</text>
+<rect x="170" y="190" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="207" y="216" text-anchor="middle" fill="#8a8a84">kept</text>
+<rect x="255" y="190" width="75" height="40" fill="#d9c591"/><text x="292" y="216" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<rect x="340" y="190" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="377" y="216" text-anchor="middle" fill="#8a8a84">kept</text>
+<rect x="425" y="190" width="75" height="40" fill="#d9c591"/><text x="462" y="216" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<rect x="510" y="190" width="75" height="40" fill="none" stroke="#8a8a84"/><text x="547" y="216" text-anchor="middle" fill="#8a8a84">kept</text>
+<rect x="595" y="190" width="75" height="40" fill="#d9c591"/><text x="632" y="216" text-anchor="middle" fill="#0b0b0b">redraw</text>
+<text x="360" y="300" text-anchor="middle" fill="#8a8a84">A resting cascade keeps the sway it was drawn with.</text>
+<text x="360" y="325" text-anchor="middle" fill="#8a8a84">A leaf moves 1 to 2 mm a frame; the texels are 4 mm and 9 mm.</text>
+</svg>

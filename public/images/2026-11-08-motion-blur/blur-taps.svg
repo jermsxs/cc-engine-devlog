@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="360" y="40" text-anchor="middle" fill="#c8c8c8" font-size="16">Gather along one pixel's motion vector</text>
+  <line x1="140" y1="190" x2="580" y2="190" stroke="#8a8a84" stroke-width="1.5"/>
+  <line x1="140" y1="170" x2="140" y2="210" stroke="#8a8a84" stroke-width="1.5"/>
+  <line x1="580" y1="170" x2="580" y2="210" stroke="#8a8a84" stroke-width="1.5"/>
+  <circle cx="156.7" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="193.3" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="230" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="266.7" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="303.3" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="340" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="380" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="416.7" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="453.3" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="490" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="526.7" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="563.3" cy="190" r="5" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+  <circle cx="360" cy="190" r="9" fill="#d9c591"/>
+  <text x="360" y="150" text-anchor="middle" fill="#d9c591">the pixel being shaded</text>
+  <text x="140" y="240" text-anchor="middle" fill="#8a8a84">t = -0.5</text>
+  <text x="580" y="240" text-anchor="middle" fill="#8a8a84">t = +0.5</text>
+  <text x="360" y="285" text-anchor="middle" fill="#c8c8c8">12 taps spread over the blur vector,</text>
+  <text x="360" y="310" text-anchor="middle" fill="#c8c8c8">centred on the pixel</text>
+</svg>

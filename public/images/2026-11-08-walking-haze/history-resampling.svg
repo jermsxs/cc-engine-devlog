@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="360" y="36" text-anchor="middle" fill="#c8c8c8" font-size="16">One bright texel, read at a half-texel offset each frame (bilinear)</text>
+  <line x1="30" y1="250" x2="690" y2="250" stroke="#8a8a84" stroke-width="1"/>
+  <!-- panel 0: x origin 40 ; slots at ox + 10 + j*26, width 20, base y=250, scale 140 -->
+  <rect x="76" y="110" width="20" height="140" fill="#d9c591"/>
+  <!-- panel 1: ox 210 -->
+  <rect x="246" y="180" width="20" height="70" fill="#d9c591"/>
+  <rect x="272" y="180" width="20" height="70" fill="#d9c591"/>
+  <!-- panel 2: ox 380 -->
+  <rect x="416" y="215" width="20" height="35" fill="#d9c591"/>
+  <rect x="442" y="180" width="20" height="70" fill="#d9c591"/>
+  <rect x="468" y="215" width="20" height="35" fill="#d9c591"/>
+  <!-- panel 3: ox 550 -->
+  <rect x="586" y="232.5" width="20" height="17.5" fill="#d9c591"/>
+  <rect x="612" y="197.5" width="20" height="52.5" fill="#d9c591"/>
+  <rect x="638" y="197.5" width="20" height="52.5" fill="#d9c591"/>
+  <rect x="664" y="232.5" width="20" height="17.5" fill="#d9c591"/>
+  <text x="86" y="285" text-anchor="middle" fill="#c8c8c8">frame 0</text>
+  <text x="86" y="308" text-anchor="middle" fill="#8a8a84">peak 1.00</text>
+  <text x="269" y="285" text-anchor="middle" fill="#c8c8c8">frame 1</text>
+  <text x="269" y="308" text-anchor="middle" fill="#8a8a84">peak 0.50</text>
+  <text x="452" y="285" text-anchor="middle" fill="#c8c8c8">frame 2</text>
+  <text x="452" y="308" text-anchor="middle" fill="#8a8a84">peak 0.50</text>
+  <text x="635" y="285" text-anchor="middle" fill="#c8c8c8">frame 3</text>
+  <text x="635" y="308" text-anchor="middle" fill="#8a8a84">peak 0.375</text>
+</svg>
