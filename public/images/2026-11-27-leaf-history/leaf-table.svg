@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="60" y="40" fill="#c8c8c8">Frame N</text>
+<text x="400" y="40" fill="#c8c8c8">Frame N+1</text>
+<g stroke="#8a8a84" stroke-width="1" fill="none">
+<rect x="60" y="55" width="40" height="40"/><rect x="100" y="55" width="40" height="40"/><rect x="140" y="55" width="40" height="40"/><rect x="180" y="55" width="40" height="40"/><rect x="220" y="55" width="40" height="40"/>
+<rect x="400" y="55" width="40" height="40"/><rect x="440" y="55" width="40" height="40"/><rect x="480" y="55" width="40" height="40"/><rect x="520" y="55" width="40" height="40"/><rect x="560" y="55" width="40" height="40"/>
+</g>
+<rect x="147" y="59" width="12" height="32" fill="#d9c591" fill-opacity="0.6"/>
+<rect x="539" y="59" width="12" height="32" fill="#d9c591" fill-opacity="0.6"/>
+<circle cx="160" cy="75" r="4" fill="#d9c591"/>
+<text x="60" y="120" fill="#8a8a84">Won by pixel 3 this frame.</text>
+<text x="400" y="120" fill="#8a8a84">Won by pixel 4 this frame.</text>
+<g stroke="#c8c8c8" stroke-width="1.5" fill="none">
+<line x1="160" y1="170" x2="300" y2="205"/><line x1="540" y1="170" x2="420" y2="205"/>
+</g>
+<rect x="190" y="205" width="340" height="110" fill="none" stroke="#d9c591" stroke-width="1.5"/>
+<text x="210" y="235" fill="#c8c8c8">Table slot for this one leaf</text>
+<text x="210" y="262" fill="#8a8a84">pixels it wins per frame, as a running mean</text>
+<text x="210" y="284" fill="#8a8a84">its colour, as a running mean</text>
+<text x="210" y="306" fill="#8a8a84">its place in the world</text>
+</svg>

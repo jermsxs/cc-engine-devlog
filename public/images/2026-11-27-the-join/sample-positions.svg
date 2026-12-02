@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="60" y="48" fill="#c8c8c8">Samples as built before</text>
+<text x="420" y="48" fill="#c8c8c8">The join</text>
+<rect x="110" y="130" width="120" height="120" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="50" y="70" width="180" height="180" fill="none" stroke="#d9c591" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="170" cy="190" r="5" fill="#c8c8c8"/>
+<circle cx="110" cy="130" r="5" fill="#d9c591"/>
+<text x="60" y="285" fill="#8a8a84">A sample on the corner belongs to</text>
+<text x="60" y="307" fill="#8a8a84">four pixels. The footprint grows (dashed).</text>
+<rect x="450" y="130" width="120" height="120" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<circle cx="510" cy="190" r="5" fill="#c8c8c8"/>
+<circle cx="478" cy="222" r="5" fill="#d9c591"/>
+<text x="385" y="285" fill="#8a8a84">Both samples lie inside the pixel, where</text>
+<text x="385" y="307" fill="#8a8a84">the temporal jitter would put its centre.</text>
+</svg>

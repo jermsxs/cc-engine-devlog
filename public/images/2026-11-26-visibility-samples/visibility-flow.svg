@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<g fill="none" stroke="#8a8a84" stroke-width="1.5">
+<rect x="40" y="120" width="190" height="100"/>
+<rect x="265" y="120" width="190" height="100"/>
+<rect x="490" y="120" width="190" height="100" stroke="#d9c591"/>
+</g>
+<g stroke="#c8c8c8" stroke-width="1.5" fill="none">
+<line x1="232" y1="170" x2="262" y2="170"/><polyline points="255,164 262,170 255,176"/>
+<line x1="457" y1="170" x2="487" y2="170"/><polyline points="480,164 487,170 480,176"/>
+</g>
+<g fill="#c8c8c8">
+<text x="60" y="155">Prepass</text>
+<text x="285" y="155">Shade</text>
+<text x="510" y="155">Rebuild</text>
+</g>
+<g fill="#8a8a84">
+<text x="60" y="180">N depth samples</text>
+<text x="60" y="202">and ids per pixel</text>
+<text x="285" y="180">the centre sample</text>
+<text x="285" y="202">once per pixel</text>
+<text x="510" y="180">other samples take a</text>
+<text x="510" y="202">neighbour's colour</text>
+</g>
+<text x="40" y="290" fill="#c8c8c8">The pixel is the mean of its N samples.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<rect x="352" y="60" width="16" height="200" fill="#d9c591" opacity="0.25"/>
+<line x1="360" y1="60" x2="360" y2="262" stroke="#8a8a84" stroke-dasharray="4 4"/>
+<text x="60" y="70" fill="#c8c8c8">Tile A, as rendered</text>
+<rect x="60" y="78" width="340" height="24" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="100" y="78" width="260" height="24" fill="#d9c591" fill-opacity="0.3" stroke="#d9c591" stroke-width="1.5"/>
+<text x="62" y="124" fill="#8a8a84">guard</text>
+<text x="380" y="74" fill="#d9c591">16 px feather</text>
+<text x="380" y="130" fill="#c8c8c8">Tile B, as rendered</text>
+<rect x="320" y="138" width="340" height="24" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="360" y="138" width="260" height="24" fill="#d9c591" fill-opacity="0.3" stroke="#d9c591" stroke-width="1.5"/>
+<text x="622" y="184" fill="#8a8a84">guard</text>
+<text x="100" y="200" fill="#c8c8c8">weight of A</text>
+<line x1="60" y1="260" x2="660" y2="260" stroke="#8a8a84"/>
+<polyline points="100,210 352,210 368,260" fill="none" stroke="#d9c591" stroke-width="2"/>
+<polyline points="352,260 368,210 620,210" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="450" y="244" fill="#c8c8c8">weight of B</text>
+<text x="60" y="310" fill="#8a8a84">The cores meet at the dashed line. Each tile draws a guard band beyond its core.</text>
+<text x="60" y="334" fill="#8a8a84">Across the feather the weights cross-fade, so the two add up to one.</text>
+</svg>

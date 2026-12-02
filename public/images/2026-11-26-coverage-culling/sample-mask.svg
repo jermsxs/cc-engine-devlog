@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="60" y="48" fill="#c8c8c8">One pixel with four sample points</text>
+<polygon points="60,270 260,70 260,130 120,270" fill="#d9c591" fill-opacity="0.55"/>
+<rect x="60" y="70" width="200" height="200" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<g fill="#c8c8c8">
+<circle cx="130" cy="110" r="5"/>
+<circle cx="90" cy="190" r="5"/>
+</g>
+<g fill="#d9c591">
+<circle cx="210" cy="150" r="6"/>
+<circle cx="160" cy="215" r="6"/>
+</g>
+<text x="60" y="334" fill="#8a8a84">The leaf is a thin strip across the pixel.</text>
+<text x="320" y="110" fill="#c8c8c8">Two of the four points lie inside the leaf.</text>
+<text x="320" y="150" fill="#c8c8c8">Coverage mask: two bits set out of four.</text>
+<text x="320" y="190" fill="#c8c8c8">Coverage of the pixel by the leaf: 2/4.</text>
+<text x="320" y="250" fill="#8a8a84">With one sample point the pixel would hold the leaf</text>
+<text x="320" y="272" fill="#8a8a84">completely or not at all, depending on where the point</text>
+<text x="320" y="294" fill="#8a8a84">falls. With four it can hold half of it.</text>
+</svg>
