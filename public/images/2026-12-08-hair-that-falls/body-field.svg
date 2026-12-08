@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<path d="M 106 224 A 100 100 0 1 0 106 156" fill="none" stroke="#c8c8c8" stroke-width="3"/>
+<line x1="40" y1="190" x2="170" y2="190" stroke="#d9c591" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="170,190 158,184 158,196" fill="#d9c591"/>
+<circle cx="330" cy="120" r="5" fill="#c8c8c8"/>
+<text x="344" y="116" fill="#c8c8c8">P</text>
+<circle cx="230" cy="220" r="5" fill="#c8c8c8"/>
+<text x="242" y="238" fill="#c8c8c8">Q</text>
+<text x="420" y="90" fill="#c8c8c8">The skin is a closed surface with</text>
+<text x="420" y="113" fill="#c8c8c8">one opening, as at an eye or a mouth.</text>
+<text x="420" y="160" fill="#c8c8c8">P is outside, d &gt; 0.</text>
+<text x="420" y="190" fill="#c8c8c8">Q is inside, d &lt; 0.</text>
+<text x="420" y="235" fill="#d9c591">Flooding from the grid's walls enters</text>
+<text x="420" y="258" fill="#d9c591">through the opening and marks Q as outside.</text>
+<text x="420" y="300" fill="#8a8a84" font-size="14">The fix closes openings narrower than 3 cm first.</text>
+</svg>

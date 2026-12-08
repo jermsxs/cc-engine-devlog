@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="40" y="26" fill="#c8c8c8">Side view of the lookdev set: camera, face and key light</text>
+  <!-- camera axis -->
+  <line x1="120" y1="230" x2="580" y2="230" stroke="#8a8a84" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="100" y="218" width="30" height="24" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+  <text x="115" y="272" fill="#8a8a84" text-anchor="middle">camera</text>
+  <!-- face -->
+  <circle cx="620" cy="230" r="38" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+  <text x="620" y="300" fill="#8a8a84" text-anchor="middle">face</text>
+  <!-- old key, 32 degrees above -->
+  <circle cx="320" cy="60" r="9" fill="none" stroke="#8a8a84" stroke-width="2"/>
+  <line x1="326" y1="67" x2="590" y2="222" stroke="#8a8a84" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <text x="340" y="62" fill="#8a8a84">key before: 32 degrees above the eyes</text>
+  <!-- new key, 9 degrees above -->
+  <circle cx="320" cy="186" r="9" fill="#d9c591"/>
+  <line x1="329" y1="188" x2="584" y2="226" stroke="#d9c591" stroke-width="2"/>
+  <text x="200" y="160" fill="#d9c591">key now: about 9 degrees above</text>
+</svg>

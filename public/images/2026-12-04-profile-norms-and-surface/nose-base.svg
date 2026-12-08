@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <polyline points="300,30 450,135 442,165 402,186 374,214 386,262 372,310" fill="none" stroke="#c8c8c8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="402" cy="186" r="6" fill="#d9c591"/>
+  <circle cx="374" cy="214" r="6" fill="#c8c8c8"/>
+  <line x1="402" y1="186" x2="374" y2="214" stroke="#8a8a84" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="470" y="186" fill="#d9c591">visible lower edge</text>
+  <text x="470" y="206" fill="#d9c591">of the nose</text>
+  <text x="470" y="226" fill="#8a8a84">(what a front view shows)</text>
+  <text x="342" y="226" text-anchor="end" fill="#c8c8c8">subnasale</text>
+  <text x="342" y="246" text-anchor="end" fill="#8a8a84">(columella meets the lip)</text>
+  <text x="360" y="345" text-anchor="middle" fill="#8a8a84">Two different landmarks, drawn on a stylised midline profile</text>
+</svg>

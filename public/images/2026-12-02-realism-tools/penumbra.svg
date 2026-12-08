@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<circle cx="100" cy="180" r="30" fill="none" stroke="#d9c591" stroke-width="2"/>
+<text x="100" y="236" fill="#c8c8c8" text-anchor="middle">light (a disc)</text>
+<line x1="300" y1="150" x2="300" y2="210" stroke="#c8c8c8" stroke-width="6"/>
+<text x="300" y="250" fill="#c8c8c8" text-anchor="middle">occluder</text>
+<line x1="560" y1="40" x2="560" y2="320" stroke="#8a8a84" stroke-width="2"/>
+<text x="560" y="340" fill="#8a8a84" text-anchor="middle">wall</text>
+<line x1="100" y1="150" x2="560" y2="288" stroke="#8a8a84" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="100" y1="210" x2="560" y2="72" stroke="#8a8a84" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="100" y1="150" x2="560" y2="150" stroke="#d9c591" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="100" y1="210" x2="560" y2="210" stroke="#d9c591" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="566" y1="150" x2="566" y2="210" stroke="#d9c591" stroke-width="5"/>
+<line x1="566" y1="72" x2="566" y2="150" stroke="#8a8a84" stroke-width="5"/>
+<line x1="566" y1="210" x2="566" y2="288" stroke="#8a8a84" stroke-width="5"/>
+<text x="585" y="185" fill="#d9c591">umbra</text>
+<text x="585" y="110" fill="#8a8a84">penumbra</text>
+<text x="585" y="255" fill="#8a8a84">penumbra</text>
+<text x="360" y="40" fill="#c8c8c8" text-anchor="middle">the farther the wall is behind the occluder,</text>
+<text x="360" y="62" fill="#c8c8c8" text-anchor="middle">the wider the penumbra</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<circle cx="360" cy="180" r="80" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="360" y="288" fill="#8a8a84" text-anchor="middle">hair fibre (cross-section)</text>
+<line x1="120" y1="130" x2="297" y2="130" stroke="#8a8a84" stroke-width="2"/>
+<text x="120" y="118" fill="#8a8a84">incoming light</text>
+<line x1="298" y1="130" x2="278" y2="42" stroke="#d9c591" stroke-width="2"/>
+<text x="290" y="30" fill="#d9c591" text-anchor="middle">R</text>
+<line x1="298" y1="130" x2="422" y2="130" stroke="#c8c8c8" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="422" y1="130" x2="600" y2="150" stroke="#c8c8c8" stroke-width="2"/>
+<text x="610" y="154" fill="#c8c8c8">TT</text>
+<polyline points="298,130 400,249 285,207 200,262" fill="none" stroke="#c8c8c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="170" y="282" fill="#c8c8c8">TRT</text>
+<text x="640" y="330" fill="#8a8a84" text-anchor="end">schematic: refraction angles not to scale</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="40" y="40" fill="#c8c8c8">A section through the skin and its convex hull</text>
+  <!-- convex hull -->
+  <path d="M100 290 C130 190 190 140 260 140 L460 140 C530 140 590 190 620 290" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="7 5"/>
+  <!-- skin section with a dip -->
+  <path d="M100 290 C130 190 190 140 260 140 C300 140 320 200 360 200 C400 200 420 140 460 140 C530 140 590 190 620 290" fill="none" stroke="#c8c8c8" stroke-width="3"/>
+  <!-- gap -->
+  <line x1="360" y1="140" x2="360" y2="200" stroke="#d9c591" stroke-width="3"/>
+  <text x="375" y="178" fill="#d9c591">hollow</text>
+  <!-- legend -->
+  <line x1="130" y1="322" x2="170" y2="322" stroke="#c8c8c8" stroke-width="3"/>
+  <text x="180" y="327" fill="#c8c8c8">skin section</text>
+  <line x1="340" y1="322" x2="380" y2="322" stroke="#8a8a84" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="390" y="327" fill="#8a8a84">convex hull</text>
+</svg>

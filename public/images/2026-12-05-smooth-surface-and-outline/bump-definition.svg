@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="40" y="40" fill="#c8c8c8">A bump is the distance from the surface to its own smoothed copy</text>
+  <!-- smoothed copy -->
+  <path d="M80 250 Q360 120 640 250" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="7 5"/>
+  <!-- surface with a lump -->
+  <path d="M80 250 Q190 205 300 188 C330 186 340 150 360 148 C380 150 390 186 420 188 Q530 205 640 250" fill="none" stroke="#c8c8c8" stroke-width="3"/>
+  <!-- bump gap -->
+  <line x1="360" y1="148" x2="360" y2="185" stroke="#d9c591" stroke-width="3"/>
+  <text x="375" y="172" fill="#d9c591">bump</text>
+  <!-- legend -->
+  <line x1="130" y1="322" x2="170" y2="322" stroke="#c8c8c8" stroke-width="3"/>
+  <text x="180" y="327" fill="#c8c8c8">surface</text>
+  <line x1="320" y1="322" x2="360" y2="322" stroke="#8a8a84" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="370" y="327" fill="#8a8a84">smoothed copy (about 10 mm scale)</text>
+</svg>

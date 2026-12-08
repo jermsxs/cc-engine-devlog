@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="150" y="38" fill="#8a8a84">hair: a grid of 4 mm cells, each with a density</text>
+<rect x="60" y="50" width="300" height="220" fill="none" stroke="#8a8a84" stroke-dasharray="6 5"/>
+<rect x="60" y="270" width="300" height="50" fill="#1a1a1a" stroke="#c8c8c8"/>
+<text x="80" y="300" fill="#c8c8c8">head: solid cells</text>
+<line x1="210" y1="170" x2="120" y2="20" stroke="#d9c591" stroke-width="1.5"/>
+<line x1="210" y1="170" x2="400" y2="170" stroke="#c8c8c8" stroke-width="3"/>
+<line x1="210" y1="170" x2="210" y2="270" stroke="#8a8a84" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="210" cy="170" r="6" fill="#d9c591"/>
+<text x="108" y="16" fill="#d9c591">A</text>
+<text x="408" y="176" fill="#c8c8c8">B</text>
+<text x="222" y="256" fill="#8a8a84">C</text>
+<text x="450" y="70" fill="#c8c8c8">A  a short path through hair:</text>
+<text x="450" y="92" fill="#8a8a84">most of the light arrives</text>
+<text x="450" y="125" fill="#c8c8c8">B  a long path through hair:</text>
+<text x="450" y="147" fill="#8a8a84">little of the light arrives</text>
+<text x="450" y="180" fill="#c8c8c8">C  a path that ends in the head:</text>
+<text x="450" y="202" fill="#8a8a84">none of the light arrives</text>
+<text x="450" y="248" fill="#d9c591">depth(w) = mean + lean . w</text>
+<text x="450" y="272" fill="#d9c591">light let through = exp(-depth)</text>
+<text x="450" y="300" fill="#8a8a84">kept per hair vertex, in two floats</text>
+</svg>

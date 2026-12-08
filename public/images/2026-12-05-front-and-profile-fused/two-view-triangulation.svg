@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <!-- image planes -->
+  <line x1="120" y1="300" x2="260" y2="300" stroke="#8a8a84" stroke-width="3"/>
+  <line x1="460" y1="300" x2="600" y2="300" stroke="#8a8a84" stroke-width="3"/>
+  <!-- camera centres -->
+  <circle cx="190" cy="330" r="5" fill="#c8c8c8"/>
+  <circle cx="530" cy="330" r="5" fill="#c8c8c8"/>
+  <!-- rays -->
+  <line x1="190" y1="330" x2="190" y2="300" stroke="#c8c8c8" stroke-width="1.5"/>
+  <line x1="190" y1="300" x2="360" y2="70" stroke="#c8c8c8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="530" y1="330" x2="530" y2="300" stroke="#c8c8c8" stroke-width="1.5"/>
+  <line x1="530" y1="300" x2="360" y2="70" stroke="#c8c8c8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <!-- the observed points in each picture -->
+  <circle cx="205" cy="300" r="4" fill="#d9c591"/>
+  <circle cx="515" cy="300" r="4" fill="#d9c591"/>
+  <!-- the 3D point -->
+  <circle cx="360" cy="70" r="7" fill="#d9c591"/>
+  <text x="378" y="66" fill="#d9c591">3D point</text>
+  <text x="120" y="272" fill="#8a8a84">picture A</text>
+  <text x="520" y="272" fill="#8a8a84">picture B</text>
+  <text x="130" y="352" fill="#c8c8c8">camera A</text>
+  <text x="545" y="352" fill="#c8c8c8">camera B</text>
+  <text x="40" y="40" fill="#c8c8c8">Each picture fixes a ray. The point lies where the rays meet.</text>
+</svg>

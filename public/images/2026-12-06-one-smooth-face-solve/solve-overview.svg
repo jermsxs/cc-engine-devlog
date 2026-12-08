@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8a8a84"/></marker></defs>
+<rect x="40" y="100" width="180" height="80" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="130" y="135" text-anchor="middle" fill="#c8c8c8">Photographs</text>
+<text x="130" y="158" text-anchor="middle" fill="#8a8a84">outlines, landmarks</text>
+<rect x="270" y="100" width="200" height="80" fill="none" stroke="#d9c591" stroke-width="2"/>
+<text x="370" y="135" text-anchor="middle" fill="#d9c591">One least-squares solve</text>
+<text x="370" y="158" text-anchor="middle" fill="#8a8a84">shape and cameras together</text>
+<rect x="520" y="100" width="160" height="80" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="600" y="135" text-anchor="middle" fill="#c8c8c8">Smooth head</text>
+<text x="600" y="158" text-anchor="middle" fill="#8a8a84">one sculpt stroke</text>
+<rect x="270" y="250" width="200" height="70" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="370" y="282" text-anchor="middle" fill="#c8c8c8">Priors</text>
+<text x="370" y="304" text-anchor="middle" fill="#8a8a84">smooth, symmetric, stated</text>
+<rect x="520" y="250" width="160" height="70" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="600" y="282" text-anchor="middle" fill="#c8c8c8">Checks</text>
+<text x="600" y="304" text-anchor="middle" fill="#8a8a84">held-out photo, gate</text>
+<line x1="220" y1="140" x2="268" y2="140" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="470" y1="140" x2="518" y2="140" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="370" y1="250" x2="370" y2="182" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="600" y1="182" x2="600" y2="248" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

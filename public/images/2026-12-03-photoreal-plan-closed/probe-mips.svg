@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="40" y="45" fill="#c8c8c8">lod = roughness x last mip</text>
+<text x="40" y="75" fill="#d9c591">Old sampler: MaxLOD 0, so every read came from mip 0</text>
+<rect x="40" y="110" width="110" height="140" fill="none" stroke="#d9c591" stroke-width="1.5"/>
+<rect x="170" y="140" width="110" height="110" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="300" y="166" width="110" height="84" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="430" y="190" width="110" height="60" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="560" y="210" width="110" height="40" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="95" y="278" text-anchor="middle" fill="#c8c8c8">mip 0</text>
+<text x="225" y="278" text-anchor="middle" fill="#c8c8c8">mip 1</text>
+<text x="355" y="278" text-anchor="middle" fill="#c8c8c8">mip 2</text>
+<text x="485" y="278" text-anchor="middle" fill="#c8c8c8">mip 3</text>
+<text x="615" y="278" text-anchor="middle" fill="#c8c8c8">last mip</text>
+<text x="95" y="304" text-anchor="middle" fill="#8a8a84">mirror, sharp</text>
+<text x="615" y="304" text-anchor="middle" fill="#8a8a84">rough, blurred</text>
+<path d="M95 330 L615 330" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<path d="M95 330 L105 325 M95 330 L105 335" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="355" y="352" text-anchor="middle" fill="#8a8a84">roughness 0 to 1</text>
+</svg>

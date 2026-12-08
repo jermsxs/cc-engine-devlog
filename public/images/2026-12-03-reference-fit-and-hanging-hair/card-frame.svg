@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="40" y="40" fill="#c8c8c8">Before: away from the nearest body point</text>
+  <text x="440" y="40" fill="#c8c8c8">After: horizontal, out from the neck</text>
+  <!-- left panel: shoulder top and hanging card -->
+  <line x1="50" y1="290" x2="340" y2="290" stroke="#8a8a84" stroke-width="3"/>
+  <text x="50" y="318" fill="#8a8a84">top of the shoulder</text>
+  <line x1="150" y1="80" x2="150" y2="290" stroke="#c8c8c8" stroke-width="5"/>
+  <text x="60" y="70" fill="#c8c8c8">card hangs down</text>
+  <line x1="250" y1="285" x2="250" y2="170" stroke="#d9c591" stroke-width="3"/>
+  <polygon points="250,160 243,176 257,176" fill="#d9c591"/>
+  <text x="262" y="200" fill="#d9c591">outward: up</text>
+  <text x="262" y="222" fill="#8a8a84">same line as the card,</text>
+  <text x="262" y="244" fill="#8a8a84">so its width is undefined</text>
+  <!-- right panel: side view of card against a vertical neck -->
+  <line x1="450" y1="80" x2="450" y2="290" stroke="#8a8a84" stroke-width="3"/>
+  <text x="440" y="318" fill="#8a8a84">neck axis</text>
+  <line x1="490" y1="80" x2="490" y2="290" stroke="#c8c8c8" stroke-width="5"/>
+  <text x="480" y="70" fill="#c8c8c8">card hangs down</text>
+  <line x1="492" y1="190" x2="600" y2="190" stroke="#d9c591" stroke-width="3"/>
+  <polygon points="610,190 594,183 594,197" fill="#d9c591"/>
+  <text x="510" y="222" fill="#d9c591">outward: horizontal</text>
+  <text x="510" y="244" fill="#8a8a84">square to the card at</text>
+  <text x="510" y="266" fill="#8a8a84">every row</text>
+</svg>

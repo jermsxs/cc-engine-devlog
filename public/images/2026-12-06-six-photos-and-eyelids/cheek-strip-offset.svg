@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<line x1="90" y1="40" x2="90" y2="300" stroke="#8a8a84" stroke-width="1.5"/>
+<line x1="90" y1="300" x2="660" y2="300" stroke="#8a8a84" stroke-width="1.5"/>
+<line x1="90" y1="256.7" x2="660" y2="256.7" stroke="#8a8a84" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="76" y="261" text-anchor="end" fill="#8a8a84">0</text>
+<text x="76" y="92" text-anchor="end" fill="#8a8a84">8</text>
+<text x="90" y="26" fill="#c8c8c8">Offset from the base head, mm</text>
+<polyline points="130.7,87.7 212.1,133.2 293.6,185.2 375,228.5 456.4,254.5 537.9,269.7 619.3,274" fill="none" stroke="#8a8a84" stroke-width="2.5"/>
+<polyline points="130.7,81.2 212.1,107.2 293.6,133.2 375,154.9 456.4,167.9 537.9,191.7 619.3,224.2" fill="none" stroke="#d9c591" stroke-width="2.5"/>
+<g fill="#c8c8c8" text-anchor="middle">
+<text x="130.7" y="322">58</text><text x="293.6" y="322">66</text><text x="456.4" y="322">74</text><text x="619.3" y="322">82</text>
+</g>
+<text x="375" y="347" text-anchor="middle" fill="#c8c8c8">Angle round from the nose, degrees</text>
+<line x1="470" y1="70" x2="500" y2="70" stroke="#8a8a84" stroke-width="2.5"/>
+<text x="508" y="75" fill="#c8c8c8">Before</text>
+<line x1="470" y1="98" x2="500" y2="98" stroke="#d9c591" stroke-width="2.5"/>
+<text x="508" y="103" fill="#c8c8c8">With the fill</text>
+</svg>

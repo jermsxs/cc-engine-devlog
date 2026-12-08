@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c8c8c8"/>
+    </marker>
+  </defs>
+  <line x1="360" y1="310" x2="360" y2="70" stroke="#8a8a84" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="360" y1="310" x2="406" y2="95" stroke="#c8c8c8" stroke-width="2"/>
+  <circle cx="360" cy="310" r="5" fill="#c8c8c8"/>
+  <circle cx="360" cy="220" r="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+  <circle cx="360" cy="90" r="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+  <circle cx="379" cy="222" r="5" fill="#c8c8c8"/>
+  <circle cx="406" cy="95" r="5" fill="#d9c591"/>
+  <line x1="360" y1="222" x2="379" y2="222" stroke="#c8c8c8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="360" y1="95" x2="406" y2="95" stroke="#d9c591" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="100" fill="#d9c591">far point: large sideways shift</text>
+  <text x="430" y="228" fill="#c8c8c8">near point: small shift</text>
+  <text x="330" y="318" text-anchor="end" fill="#8a8a84">turning axis</text>
+  <text x="330" y="224" text-anchor="end" fill="#8a8a84">nose wings</text>
+  <text x="330" y="94" text-anchor="end" fill="#8a8a84">face outline</text>
+  <text x="360" y="345" text-anchor="middle" fill="#8a8a84">A head turned by the same yaw, seen from above</text>
+</svg>
