@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9c591"/></marker></defs>
+<rect width="720" height="360" fill="#0b0b0b"/>
+<rect x="30" y="30" width="320" height="64" fill="none" stroke="#c8c8c8"/>
+<text x="46" y="56" fill="#c8c8c8">Game</text>
+<text x="46" y="78" fill="#8a8a84">DX12 only, never loads CUDA</text>
+<rect x="30" y="126" width="320" height="86" fill="none" stroke="#c8c8c8"/>
+<text x="46" y="152" fill="#c8c8c8">Editor and CCMcp</text>
+<text x="46" y="174" fill="#8a8a84">hair bake: CCGpuBakes.dll</text>
+<text x="46" y="196" fill="#8a8a84">reference render: starts CCGpu.exe</text>
+<rect x="30" y="244" width="320" height="64" fill="none" stroke="#c8c8c8"/>
+<text x="46" y="270" fill="#c8c8c8">Blender builder</text>
+<text x="46" y="292" fill="#8a8a84">gpu.py starts CCGpu.exe</text>
+<rect x="450" y="150" width="240" height="110" fill="none" stroke="#d9c591"/>
+<text x="466" y="178" fill="#d9c591">CCGpu.exe</text>
+<text x="466" y="202" fill="#c8c8c8">its own process</text>
+<text x="466" y="224" fill="#c8c8c8">arrays in mapped files</text>
+<text x="466" y="246" fill="#8a8a84">CPU path if no device</text>
+<line x1="350" y1="180" x2="448" y2="198" stroke="#d9c591" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="350" y1="276" x2="448" y2="232" stroke="#d9c591" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="30" y="342" fill="#8a8a84">A crash or a CUDA context in the worker cannot take Blender or the editor down.</text>
+</svg>

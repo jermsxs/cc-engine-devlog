@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="34" text-anchor="middle" fill="#c8c8c8" font-size="16">Track RT's cost close up, in the game (RTX 4070, 1440p)</text>
+<text x="560" y="70" text-anchor="middle" fill="#d9c591">budget 0.5 ms</text>
+<g fill="#c8c8c8">
+<text x="30" y="115">no thickness rays</text>
+<text x="30" y="175">as committed, 3 cm</text>
+<text x="30" y="235">reach cut to 15 mm</text>
+<text x="30" y="295">one answer per pixel pair</text>
+</g>
+<g fill="#8a8a84" stroke="#c8c8c8">
+<rect x="210" y="95" width="329" height="28"/>
+<rect x="210" y="155" width="408" height="28"/>
+<rect x="210" y="215" width="388" height="28"/>
+</g>
+<rect x="210" y="275" width="364" height="28" fill="#d9c591" stroke="#d9c591"/>
+<g fill="#0b0b0b" font-size="14">
+<text x="218" y="114">0.470 ms</text>
+<text x="218" y="174">0.583 ms</text>
+<text x="218" y="234">0.555 ms</text>
+<text x="218" y="294">0.520 ms</text>
+</g>
+<line x1="560" y1="80" x2="560" y2="312" stroke="#d9c591" stroke-dasharray="5 4"/>
+</svg>

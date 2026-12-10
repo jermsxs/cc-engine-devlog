@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<rect x="250" y="40" width="220" height="60" fill="none" stroke="#d9c591" stroke-width="1.5"/>
+<text x="360" y="66" fill="#c8c8c8" text-anchor="middle">Top-level structure</text>
+<text x="360" y="86" fill="#8a8a84" text-anchor="middle">rebuilt every frame</text>
+<line x1="300" y1="100" x2="215" y2="190" stroke="#c8c8c8" stroke-width="1.2"/>
+<line x1="420" y1="100" x2="505" y2="190" stroke="#c8c8c8" stroke-width="1.2"/>
+<text x="190" y="148" fill="#8a8a84" text-anchor="middle">mask 1</text>
+<text x="530" y="148" fill="#8a8a84" text-anchor="middle">mask 2</text>
+<rect x="100" y="190" width="230" height="70" fill="none" stroke="#c8c8c8" stroke-width="1.2"/>
+<text x="215" y="218" fill="#c8c8c8" text-anchor="middle">Body, clothes, mouth</text>
+<text x="215" y="240" fill="#8a8a84" text-anchor="middle">refitted when she moves</text>
+<rect x="390" y="190" width="230" height="70" fill="none" stroke="#c8c8c8" stroke-width="1.2"/>
+<text x="505" y="218" fill="#c8c8c8" text-anchor="middle">Eyes, own instance</text>
+<text x="505" y="240" fill="#8a8a84" text-anchor="middle">rays from an eye skip it</text>
+<text x="360" y="320" fill="#8a8a84" text-anchor="middle">Only the character is in the structure; the room is not</text>
+</svg>

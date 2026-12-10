@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<polyline points="40,300 360,170 680,300" fill="none" stroke="#c8c8c8" stroke-width="3"/>
+<line x1="200" y1="215" x2="520" y2="215" stroke="#d9c591" stroke-width="2.5"/>
+<circle cx="200" cy="215" r="5" fill="#d9c591"/>
+<circle cx="520" cy="215" r="5" fill="#d9c591"/>
+<polyline points="200,215 360,150 520,215" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="360" cy="150" r="5" fill="#8a8a84"/>
+<text x="60" y="60" fill="#c8c8c8">Both end points of the segment are outside the surface,</text>
+<text x="60" y="84" fill="#c8c8c8">and the line between them passes through the ridge.</text>
+<text x="60" y="338" fill="#8a8a84">Dashed: a middle point added over the ridge, so no segment crosses the surface.</text>
+<text x="104" y="198" fill="#d9c591">point A</text>
+<text x="536" y="198" fill="#d9c591">point B</text>
+<text x="400" y="134" fill="#8a8a84">new point</text>
+</svg>

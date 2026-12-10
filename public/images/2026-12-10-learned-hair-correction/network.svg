@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="34" text-anchor="middle" fill="#c8c8c8" font-size="16">The correction network, evaluated for one hair pixel and one lamp</text>
+<rect x="30" y="56" width="225" height="250" fill="none" stroke="#c8c8c8"/>
+<text x="142" y="82" text-anchor="middle" fill="#d9c591">8 inputs</text>
+<g fill="#8a8a84">
+<text x="46" y="110">angle of the light to the strand</text>
+<text x="46" y="136">angle of the view to the strand</text>
+<text x="46" y="162">angle between them around it</text>
+<text x="46" y="188">groom depth toward the light</text>
+<text x="46" y="214">size of the light</text>
+<text x="46" y="240">shadow</text>
+<text x="46" y="266">N·L</text>
+<text x="46" y="292">groom mean visibility</text>
+</g>
+<line x1="255" y1="181" x2="296" y2="181" stroke="#c8c8c8"/>
+<polygon points="296,176 306,181 296,186" fill="#c8c8c8"/>
+<rect x="310" y="121" width="90" height="120" fill="none" stroke="#c8c8c8"/>
+<text x="355" y="176" text-anchor="middle" fill="#c8c8c8">16</text>
+<text x="355" y="198" text-anchor="middle" fill="#8a8a84">tanh</text>
+<line x1="400" y1="181" x2="436" y2="181" stroke="#c8c8c8"/>
+<polygon points="436,176 446,181 436,186" fill="#c8c8c8"/>
+<rect x="450" y="121" width="90" height="120" fill="none" stroke="#c8c8c8"/>
+<text x="495" y="176" text-anchor="middle" fill="#c8c8c8">16</text>
+<text x="495" y="198" text-anchor="middle" fill="#8a8a84">tanh</text>
+<line x1="540" y1="181" x2="566" y2="181" stroke="#c8c8c8"/>
+<polygon points="566,176 576,181 566,186" fill="#c8c8c8"/>
+<rect x="580" y="151" width="110" height="60" fill="none" stroke="#d9c591"/>
+<text x="635" y="177" text-anchor="middle" fill="#d9c591">g</text>
+<text x="635" y="198" text-anchor="middle" fill="#8a8a84">±3 stops</text>
+<text x="635" y="260" text-anchor="middle" fill="#c8c8c8">hair light × 2^g</text>
+<text x="635" y="284" text-anchor="middle" fill="#8a8a84">433 numbers in all</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="40" text-anchor="middle" fill="#c8c8c8">Path of a lock seen along its length</text>
+<line x1="40" y1="250" x2="680" y2="250" stroke="#8a8a84" stroke-width="2"/>
+<text x="680" y="272" text-anchor="end" fill="#8a8a84">the body</text>
+<ellipse cx="130" cy="238" rx="70" ry="12" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<ellipse cx="360" cy="218" rx="70" ry="32" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<ellipse cx="590" cy="180" rx="70" ry="70" fill="none" stroke="#d9c591" stroke-width="2"/>
+<text x="130" y="305" text-anchor="middle" fill="#c8c8c8">curl 0</text>
+<text x="130" y="330" text-anchor="middle" fill="#8a8a84">a zigzag</text>
+<text x="360" y="305" text-anchor="middle" fill="#c8c8c8">curl 0.35</text>
+<text x="360" y="330" text-anchor="middle" fill="#8a8a84">a wave with depth</text>
+<text x="590" y="305" text-anchor="middle" fill="#d9c591">curl 1</text>
+<text x="590" y="330" text-anchor="middle" fill="#8a8a84">a ringlet</text>
+</svg>

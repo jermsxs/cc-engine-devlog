@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<path d="M80 300 Q360 20 640 300" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<line x1="220" y1="195" x2="500" y2="195" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="220,195 290,161 360,152 430,161 500,195" fill="none" stroke="#d9c591" stroke-width="2.5"/>
+<g fill="#c8c8c8"><circle cx="220" cy="195" r="4"/><circle cx="500" cy="195" r="4"/></g>
+<g fill="#d9c591"><circle cx="290" cy="161" r="3.5"/><circle cx="360" cy="152" r="3.5"/><circle cx="430" cy="161" r="3.5"/></g>
+<text x="360" y="100" text-anchor="middle" fill="#d9c591">New points put out from the surface</text>
+<text x="360" y="240" text-anchor="middle" fill="#8a8a84">Straight chord: its middle is inside the body</text>
+<text x="360" y="330" text-anchor="middle" fill="#c8c8c8">Shoulder surface, both chord ends held at 8 mm</text>
+</svg>
