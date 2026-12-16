@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8" font-size="16">Cheek detail between 0.1 and 0.25 mm (luma band), zoom 4</text>
+<text x="20" y="68" fill="#8a8a84">Raking light</text>
+<text x="20" y="216" fill="#8a8a84">Flash, front</text>
+<g fill="#c8c8c8">
+<text x="20" y="99">before</text>
+<text x="20" y="137">with glints</text>
+<text x="20" y="175">reference portrait</text>
+<text x="20" y="247">before</text>
+<text x="20" y="285">with glints</text>
+<text x="20" y="323">reference portrait</text>
+</g>
+<g fill="#8a8a84" stroke="#c8c8c8">
+<rect x="230" y="80" width="208" height="26"/>
+<rect x="230" y="228" width="114" height="26"/>
+</g>
+<g fill="#8a8a84" stroke="#c8c8c8">
+<rect x="230" y="118" width="436" height="26"/>
+<rect x="230" y="266" width="144" height="26"/>
+</g>
+<g fill="#d9c591" stroke="#d9c591">
+<rect x="230" y="156" width="327" height="26"/>
+<rect x="230" y="304" width="331" height="26"/>
+</g>
+<g fill="#0b0b0b" font-size="14">
+<text x="238" y="99">0.0113</text>
+<text x="238" y="137">0.0237</text>
+<text x="238" y="175">0.0178</text>
+<text x="238" y="247">0.0062</text>
+<text x="238" y="285">0.0078</text>
+<text x="238" y="323">0.018</text>
+</g>
+</svg>

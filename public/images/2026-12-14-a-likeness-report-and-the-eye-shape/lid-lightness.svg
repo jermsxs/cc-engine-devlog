@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="40" y="28" fill="#c8c8c8">Upper lid lightness (L*) under flash, by height above the lid edge</text>
+<line x1="90" y1="45" x2="120" y2="45" stroke="#8a8a84" stroke-width="2"/>
+<text x="126" y="50" fill="#c8c8c8">before</text>
+<line x1="230" y1="45" x2="260" y2="45" stroke="#d9c591" stroke-width="2"/>
+<text x="266" y="50" fill="#c8c8c8">after</text>
+<line x1="360" y1="45" x2="390" y2="45" stroke="#c8c8c8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="396" y="50" fill="#c8c8c8">reference photograph</text>
+<line x1="90" y1="300" x2="670" y2="300" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="90" y1="70" x2="90" y2="300" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="90" y1="220" x2="670" y2="220" stroke="#8a8a84" stroke-width="0.5"/>
+<line x1="90" y1="140" x2="670" y2="140" stroke="#8a8a84" stroke-width="0.5"/>
+<text x="78" y="305" text-anchor="end" fill="#8a8a84">30</text>
+<text x="78" y="225" text-anchor="end" fill="#8a8a84">40</text>
+<text x="78" y="145" text-anchor="end" fill="#8a8a84">50</text>
+<polyline points="100,220 220,268 340,252 520,204 640,132" fill="none" stroke="#8a8a84" stroke-width="2"/>
+<polyline points="100,148 220,156 340,212 520,148 640,116" fill="none" stroke="#d9c591" stroke-width="2"/>
+<polyline points="100,148 220,152 340,204 520,132 640,108" fill="none" stroke="#c8c8c8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="100" y="322" text-anchor="middle" fill="#8a8a84">2.9</text>
+<text x="220" y="322" text-anchor="middle" fill="#8a8a84">3.9</text>
+<text x="340" y="322" text-anchor="middle" fill="#8a8a84">4.9</text>
+<text x="520" y="322" text-anchor="middle" fill="#8a8a84">6.4</text>
+<text x="640" y="322" text-anchor="middle" fill="#8a8a84">7.4</text>
+<text x="380" y="348" text-anchor="middle" fill="#c8c8c8">height above the lid edge, mm</text>
+</svg>

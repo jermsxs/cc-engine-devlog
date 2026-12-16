@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="28" text-anchor="middle" fill="#c8c8c8" font-size="16">Fine texture of each brow, flash, front view</text>
+<rect x="150" y="44" width="12" height="12" fill="#8a8a84"/>
+<text x="170" y="55" fill="#8a8a84">Reference photograph</text>
+<rect x="340" y="44" width="12" height="12" fill="none" stroke="#c8c8c8"/>
+<text x="360" y="55" fill="#c8c8c8">Before</text>
+<rect x="450" y="44" width="12" height="12" fill="#d9c591"/>
+<text x="470" y="55" fill="#d9c591">After</text>
+<line x1="60" y1="310" x2="660" y2="310" stroke="#8a8a84"/>
+<rect x="110" y="108.4" width="60" height="201.6" fill="#8a8a84"/>
+<rect x="184" y="184" width="60" height="126" fill="none" stroke="#c8c8c8"/>
+<rect x="258" y="148" width="60" height="162" fill="#d9c591"/>
+<text x="140" y="100" text-anchor="middle" fill="#8a8a84">5.6</text>
+<text x="214" y="176" text-anchor="middle" fill="#c8c8c8">3.5</text>
+<text x="288" y="140" text-anchor="middle" fill="#d9c591">4.5</text>
+<rect x="410" y="97.6" width="60" height="212.4" fill="#8a8a84"/>
+<rect x="484" y="180.4" width="60" height="129.6" fill="none" stroke="#c8c8c8"/>
+<rect x="558" y="122.8" width="60" height="187.2" fill="#d9c591"/>
+<text x="440" y="90" text-anchor="middle" fill="#8a8a84">5.9</text>
+<text x="514" y="172" text-anchor="middle" fill="#c8c8c8">3.6</text>
+<text x="588" y="114" text-anchor="middle" fill="#d9c591">5.2</text>
+<text x="214" y="336" text-anchor="middle" fill="#c8c8c8">Right brow</text>
+<text x="514" y="336" text-anchor="middle" fill="#c8c8c8">Left brow</text>
+</svg>

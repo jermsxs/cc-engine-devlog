@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="36" text-anchor="middle" fill="#c8c8c8" font-size="16">Moving a map between two heads that share a UV layout</text>
+<g fill="none" stroke="#c8c8c8">
+<rect x="30" y="80" width="135" height="120"/>
+<rect x="210" y="80" width="135" height="120"/>
+<rect x="390" y="80" width="135" height="120"/>
+<rect x="570" y="80" width="135" height="120"/>
+</g>
+<g fill="#c8c8c8" text-anchor="middle">
+<text x="97" y="122">A texel of</text>
+<text x="97" y="144">today's map</text>
+<text x="97" y="166">at (u, v)</text>
+<text x="277" y="116">Its point on</text>
+<text x="277" y="138">today's head,</text>
+<text x="277" y="160">from the baked</text>
+<text x="277" y="182">positions</text>
+<text x="457" y="116">Nearest surface</text>
+<text x="457" y="138">on the old head,</text>
+<text x="457" y="160">after the fitted</text>
+<text x="457" y="182">scale and offset</text>
+<text x="637" y="122">That point's</text>
+<text x="637" y="144">texel in the</text>
+<text x="637" y="166">old map</text>
+</g>
+<g stroke="#d9c591" fill="#d9c591">
+<line x1="165" y1="140" x2="203" y2="140"/>
+<polygon points="209,140 200,135 200,145" stroke="none"/>
+<line x1="345" y1="140" x2="383" y2="140"/>
+<polygon points="389,140 380,135 380,145" stroke="none"/>
+<line x1="525" y1="140" x2="563" y2="140"/>
+<polygon points="569,140 560,135 560,145" stroke="none"/>
+</g>
+<g fill="#8a8a84" text-anchor="middle">
+<text x="360" y="250">The shape moved but the layout did not, so the match is by surface, not by (u, v).</text>
+</g>
+<text x="360" y="286" text-anchor="middle" fill="#d9c591">The old texel is used only where the two heads agree within 2 mm</text>
+<text x="360" y="310" text-anchor="middle" fill="#d9c591">and the warp neither folds nor stretches.</text>
+</svg>

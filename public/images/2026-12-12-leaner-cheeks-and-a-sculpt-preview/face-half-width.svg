@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="28" fill="#c8c8c8" text-anchor="middle">Half-width of the face by depth under the pupils</text>
+<line x1="90" y1="290" x2="600" y2="290" stroke="#8a8a84"/><line x1="90" y1="60" x2="90" y2="290" stroke="#8a8a84"/>
+<text x="90" y="312" fill="#8a8a84" text-anchor="middle">5</text>
+<text x="192" y="312" fill="#8a8a84" text-anchor="middle">15</text>
+<text x="294" y="312" fill="#8a8a84" text-anchor="middle">25</text>
+<text x="396" y="312" fill="#8a8a84" text-anchor="middle">35</text>
+<text x="498" y="312" fill="#8a8a84" text-anchor="middle">45</text>
+<text x="600" y="312" fill="#8a8a84" text-anchor="middle">55</text>
+<text x="345" y="338" fill="#8a8a84" text-anchor="middle">mm under the pupils</text>
+<line x1="86" y1="246" x2="90" y2="246" stroke="#8a8a84"/><text x="80" y="251" fill="#8a8a84" text-anchor="end">58</text>
+<line x1="86" y1="203" x2="90" y2="203" stroke="#8a8a84"/><text x="80" y="208" fill="#8a8a84" text-anchor="end">60</text>
+<line x1="86" y1="159" x2="90" y2="159" stroke="#8a8a84"/><text x="80" y="164" fill="#8a8a84" text-anchor="end">62</text>
+<line x1="86" y1="115" x2="90" y2="115" stroke="#8a8a84"/><text x="80" y="120" fill="#8a8a84" text-anchor="end">64</text>
+<line x1="86" y1="72" x2="90" y2="72" stroke="#8a8a84"/><text x="80" y="77" fill="#8a8a84" text-anchor="end">66</text>
+<text x="30" y="175" fill="#8a8a84" text-anchor="middle" transform="rotate(-90 30 175)">half-width, mm</text>
+<polyline points="90,100 192,76 294,74 396,102 498,157 600,242" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="612" y1="70" x2="640" y2="70" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 4"/><text x="646" y="75" fill="#8a8a84" font-size="14">before</text>
+<polyline points="90,111 192,122 294,161 396,192 498,227 600,255" fill="none" stroke="#c8c8c8" stroke-width="2" />
+<line x1="612" y1="96" x2="640" y2="96" stroke="#c8c8c8" stroke-width="2" /><text x="646" y="101" fill="#c8c8c8" font-size="14">first try</text>
+<polyline points="90,105 192,94 294,131 396,185 498,231 600,253" fill="none" stroke="#d9c591" stroke-width="3" />
+<line x1="612" y1="122" x2="640" y2="122" stroke="#d9c591" stroke-width="3" /><text x="646" y="127" fill="#d9c591" font-size="14">now</text>
+</svg>

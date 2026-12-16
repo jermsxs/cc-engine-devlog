@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="14">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="30" y="36" fill="#c8c8c8">Lashes before and after</text>
+<line x1="40" y1="190" x2="330" y2="190" stroke="#8a8a84" stroke-width="2"/>
+<line x1="70" y1="190" x2="42.2" y2="104.4" stroke="#c8c8c8" stroke-width="3.5"/>
+<line x1="130" y1="190" x2="115.9" y2="101.1" stroke="#c8c8c8" stroke-width="3.5"/>
+<line x1="190" y1="190" x2="190.0" y2="100.0" stroke="#c8c8c8" stroke-width="3.5"/>
+<line x1="250" y1="190" x2="264.1" y2="101.1" stroke="#c8c8c8" stroke-width="3.5"/>
+<line x1="310" y1="190" x2="337.8" y2="104.4" stroke="#c8c8c8" stroke-width="3.5"/>
+<line x1="100" y1="190" x2="90.6" y2="243.2" stroke="#c8c8c8" stroke-width="3"/>
+<line x1="190" y1="190" x2="190.0" y2="244.0" stroke="#c8c8c8" stroke-width="3"/>
+<line x1="280" y1="190" x2="289.4" y2="243.2" stroke="#c8c8c8" stroke-width="3"/>
+<text x="185" y="330" text-anchor="middle" fill="#8a8a84">172 in all, thick, one by one</text>
+<line x1="390" y1="190" x2="680" y2="190" stroke="#8a8a84" stroke-width="2"/>
+<path d="M 407.5 190 Q 422.0 144.1 424.5 98.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 412.5 190 Q 425.2 144.3 425.9 98.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 417.5 190 Q 428.6 142.7 427.7 95.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 422.5 190 Q 431.1 145.0 427.6 100.0" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 427.5 190 Q 434.4 143.2 429.3 96.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 432.5 190 Q 438.2 143.9 432.0 97.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 465.5 190 Q 480.6 143.9 483.7 97.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 470.5 190 Q 483.5 143.0 484.5 95.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 475.5 190 Q 486.6 145.1 485.7 100.2" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 480.5 190 Q 489.6 144.7 486.6 99.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 485.5 190 Q 492.8 142.7 488.1 95.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 490.5 190 Q 496.0 144.3 489.5 98.5" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 523.5 190 Q 538.1 142.6 540.6 95.2" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 528.5 190 Q 541.7 143.9 542.9 97.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 533.5 190 Q 544.7 145.1 543.8 100.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 538.5 190 Q 547.8 145.3 545.0 100.5" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 543.5 190 Q 550.5 144.9 545.6 99.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 548.5 190 Q 553.7 145.3 546.9 100.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 581.5 190 Q 596.6 142.8 599.8 95.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 586.5 190 Q 599.0 143.2 599.5 96.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 591.5 190 Q 602.9 143.8 602.3 97.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 596.5 190 Q 605.7 143.4 602.9 96.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 601.5 190 Q 608.7 143.7 603.8 97.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 606.5 190 Q 611.6 144.3 604.7 98.5" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 639.5 190 Q 654.3 145.2 657.2 100.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 644.5 190 Q 657.5 145.3 658.6 100.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 649.5 190 Q 660.8 145.5 660.1 100.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 654.5 190 Q 663.7 143.0 660.9 96.0" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 659.5 190 Q 667.0 145.4 662.5 100.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 664.5 190 Q 670.2 144.2 663.8 98.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 442.5 190 Q 453.6 216.6 452.6 243.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 447.5 190 Q 456.8 217.7 454.1 245.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 452.5 190 Q 459.3 216.2 454.2 242.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 457.5 190 Q 463.0 219.0 456.5 247.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 496.5 190 Q 506.9 218.4 505.4 246.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 501.5 190 Q 510.4 216.5 507.2 242.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 506.5 190 Q 513.3 218.3 508.2 246.6" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 511.5 190 Q 517.0 216.1 510.5 242.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 550.5 190 Q 561.5 216.1 560.4 242.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 555.5 190 Q 564.7 217.0 561.8 244.0" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 560.5 190 Q 567.9 218.9 563.4 247.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 565.5 190 Q 570.7 219.0 563.8 248.0" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 604.5 190 Q 615.2 216.2 613.8 242.5" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 609.5 190 Q 618.5 216.1 615.6 242.2" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 614.5 190 Q 621.2 217.2 616.0 244.4" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 619.5 190 Q 624.8 216.5 618.0 242.9" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 658.5 190 Q 668.9 218.6 667.3 247.2" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 663.5 190 Q 672.3 218.9 669.0 247.8" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 668.5 190 Q 675.9 217.1 671.4 244.3" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<path d="M 673.5 190 Q 678.6 217.6 671.7 245.1" fill="none" stroke="#d9c591" stroke-width="0.9"/>
+<line x1="446.2" y1="190" x2="452.2" y2="120.1" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="474.5" y1="190" x2="480.5" y2="119.5" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="506.5" y1="190" x2="512.5" y2="122.3" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="531.4" y1="190" x2="537.4" y2="117.0" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="558.9" y1="190" x2="564.9" y2="127.5" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="593.8" y1="190" x2="599.8" y2="122.0" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="619.4" y1="190" x2="625.4" y2="134.7" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<line x1="647.3" y1="190" x2="653.3" y2="120.5" stroke="#d9c591" stroke-width="0.9" opacity="0.8"/>
+<text x="535" y="330" text-anchor="middle" fill="#8a8a84">505 in all, fine, in clumps with loose hairs</text>
+</svg>

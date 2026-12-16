@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8" font-size="16">Colour of a pore's darkening, cheek in soft light (L*a*b* units per unit of darkening)</text>
+<rect x="150" y="48" width="12" height="12" fill="#8a8a84"/>
+<text x="170" y="59" fill="#8a8a84">Reference photograph</text>
+<rect x="340" y="48" width="12" height="12" fill="none" stroke="#c8c8c8"/>
+<text x="360" y="59" fill="#c8c8c8">Before</text>
+<rect x="450" y="48" width="12" height="12" fill="#d9c591"/>
+<text x="470" y="59" fill="#d9c591">After</text>
+<line x1="60" y1="300" x2="660" y2="300" stroke="#8a8a84"/>
+<rect x="96" y="195" width="60" height="105" fill="#8a8a84"/>
+<rect x="170" y="105" width="60" height="195" fill="none" stroke="#c8c8c8"/>
+<rect x="244" y="172.5" width="60" height="127.5" fill="#d9c591"/>
+<text x="126" y="187" text-anchor="middle" fill="#8a8a84">0.42</text>
+<text x="200" y="97" text-anchor="middle" fill="#c8c8c8">0.78</text>
+<text x="274" y="164" text-anchor="middle" fill="#d9c591">0.51</text>
+<rect x="416" y="235" width="60" height="65" fill="#8a8a84"/>
+<rect x="490" y="170" width="60" height="130" fill="none" stroke="#c8c8c8"/>
+<rect x="564" y="220" width="60" height="80" fill="#d9c591"/>
+<text x="446" y="227" text-anchor="middle" fill="#8a8a84">0.26</text>
+<text x="520" y="162" text-anchor="middle" fill="#c8c8c8">0.52</text>
+<text x="594" y="212" text-anchor="middle" fill="#d9c591">0.32</text>
+<text x="200" y="326" text-anchor="middle" fill="#c8c8c8">Redness (a*) per unit of L* lost</text>
+<text x="520" y="326" text-anchor="middle" fill="#c8c8c8">Yellowness (b*) per unit of L* lost</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<line x1="60" y1="300" x2="680" y2="300" stroke="#8a8a84" stroke-width="1.5"/>
+<line x1="60" y1="300" x2="60" y2="40" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="680" y="328" text-anchor="end" fill="#8a8a84">frames, in order</text>
+<text x="72" y="52" fill="#8a8a84">time per frame</text>
+<g fill="#c8c8c8">
+<rect x="80" y="250" width="20" height="50"/><rect x="110" y="250" width="20" height="50"/><rect x="140" y="250" width="20" height="50"/><rect x="170" y="250" width="20" height="50"/>
+<rect x="200" y="250" width="20" height="50"/><rect x="230" y="250" width="20" height="50"/><rect x="260" y="250" width="20" height="50"/><rect x="290" y="250" width="20" height="50"/>
+<rect x="320" y="250" width="20" height="50"/><rect x="350" y="250" width="20" height="50"/><rect x="380" y="250" width="20" height="50"/>
+<rect x="470" y="250" width="20" height="50"/><rect x="500" y="250" width="20" height="50"/><rect x="530" y="250" width="20" height="50"/><rect x="560" y="250" width="20" height="50"/>
+<rect x="590" y="250" width="20" height="50"/><rect x="620" y="250" width="20" height="50"/><rect x="650" y="250" width="20" height="50"/>
+</g>
+<rect x="410" y="100" width="20" height="200" fill="#d9c591"/>
+<line x1="60" y1="250" x2="680" y2="250" stroke="#8a8a84" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="440" y="130" fill="#d9c591">one hitch</text>
+<text x="440" y="236" fill="#8a8a84">typical frame</text>
+<text x="60" y="348" fill="#8a8a84">Schematic: the mean of these frames looks fine, the hitch is what is seen.</text>
+</svg>

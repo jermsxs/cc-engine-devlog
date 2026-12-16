@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>The limbal ring's target profile</title><desc>Luminance against radius: the painted ring dips to 0.11 at 0.97 of the iris radius; the target eases from 0.175 at 0.92 up to 0.66 outside the rim.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">Luminance across the iris rim, linear, by radius (iris radius = 1)</text>
+<line x1="80.0" y1="290" x2="80.0" y2="296" stroke="#8a8a84"/><text x="80.0" y="316" text-anchor="middle" fill="#8a8a84">0.8</text>
+<line x1="229.99999999999997" y1="290" x2="229.99999999999997" y2="296" stroke="#8a8a84"/><text x="229.99999999999997" y="316" text-anchor="middle" fill="#8a8a84">0.9</text>
+<line x1="379.99999999999994" y1="290" x2="379.99999999999994" y2="296" stroke="#8a8a84"/><text x="379.99999999999994" y="316" text-anchor="middle" fill="#8a8a84">1.0</text>
+<line x1="530.0" y1="290" x2="530.0" y2="296" stroke="#8a8a84"/><text x="530.0" y="316" text-anchor="middle" fill="#8a8a84">1.1</text>
+<line x1="679.9999999999999" y1="290" x2="679.9999999999999" y2="296" stroke="#8a8a84"/><text x="679.9999999999999" y="316" text-anchor="middle" fill="#8a8a84">1.2</text>
+<line x1="74" y1="290.0" x2="80" y2="290.0" stroke="#8a8a84"/><text x="68" y="295.0" text-anchor="end" fill="#8a8a84">0.0</text>
+<line x1="74" y1="230.0" x2="80" y2="230.0" stroke="#8a8a84"/><text x="68" y="235.0" text-anchor="end" fill="#8a8a84">0.2</text>
+<line x1="74" y1="170.0" x2="80" y2="170.0" stroke="#8a8a84"/><text x="68" y="175.0" text-anchor="end" fill="#8a8a84">0.4</text>
+<line x1="74" y1="110.00000000000003" x2="80" y2="110.00000000000003" stroke="#8a8a84"/><text x="68" y="115.00000000000003" text-anchor="end" fill="#8a8a84">0.6</text>
+<line x1="80" y1="290" x2="680" y2="290" stroke="#8a8a84"/><line x1="80" y1="60" x2="80" y2="290" stroke="#8a8a84"/>
+<polyline fill="none" stroke="#d9c591" stroke-width="2.5" points="155,234 260,238 320,224 380,164 425,128 485,107 605,92"/>
+<circle cx="155" cy="234" r="3.5" fill="#d9c591"/>
+<circle cx="260" cy="238" r="3.5" fill="#d9c591"/>
+<circle cx="320" cy="224" r="3.5" fill="#d9c591"/>
+<circle cx="380" cy="164" r="3.5" fill="#d9c591"/>
+<circle cx="425" cy="128" r="3.5" fill="#d9c591"/>
+<circle cx="485" cy="107" r="3.5" fill="#d9c591"/>
+<circle cx="605" cy="92" r="3.5" fill="#d9c591"/>
+<circle cx="335" cy="257" r="6" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="349" y="262" fill="#c8c8c8">painted ring: 0.11</text>
+<text x="150" y="212" fill="#d9c591">target fall</text>
+<text x="360" y="346" text-anchor="middle" fill="#8a8a84">distance from the pupil&#8217;s centre, in iris radii</text>
+</svg>

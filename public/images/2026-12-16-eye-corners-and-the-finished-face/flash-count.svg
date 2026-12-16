@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>The shimmer check's flash count</title><desc>Two brightness traces. An edge that moves one pixel steps up and stays: no flash. A flash rises and falls back to the earlier level.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">Counting a flash: it has to come and go again</text>
+<line x1="60" y1="130" x2="340" y2="130" stroke="#8a8a84"/><line x1="400" y1="130" x2="680" y2="130" stroke="#8a8a84"/>
+<polyline fill="none" stroke="#c8c8c8" stroke-width="2.5" points="60,130 160,130 160,80 340,80"/>
+<polyline fill="none" stroke="#d9c591" stroke-width="2.5" points="400,130 480,130 480,80 510,80 510,130 680,130"/>
+<text x="200" y="60" text-anchor="middle" fill="#c8c8c8">an edge moves by a pixel</text><text x="540" y="60" text-anchor="middle" fill="#c8c8c8">a flash</text>
+<text x="200" y="160" text-anchor="middle" fill="#8a8a84">pixel brightness over frames</text><text x="540" y="160" text-anchor="middle" fill="#8a8a84">pixel brightness over frames</text>
+<text x="200" y="215" text-anchor="middle" fill="#c8c8c8">old count: a step</text><text x="200" y="240" text-anchor="middle" fill="#c8c8c8">new count: 0 flashes</text>
+<text x="540" y="240" text-anchor="middle" fill="#c8c8c8">new count: 1 flash</text>
+<text x="360" y="310" text-anchor="middle" fill="#8a8a84">self-tests: a moving line reads 0 flashes, single-frame sparks read 360</text>
+</svg>

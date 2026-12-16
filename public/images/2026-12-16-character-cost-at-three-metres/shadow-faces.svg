@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="40" y="45" fill="#c8c8c8">Before: seven shadow faces redrawn every frame</text>
+<rect x="40" y="65" width="60" height="60" fill="none" stroke="#d9c591" stroke-width="2"/>
+<rect x="120" y="65" width="60" height="60" fill="none" stroke="#d9c591" stroke-width="2"/>
+<rect x="220" y="65" width="60" height="60" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<rect x="300" y="65" width="60" height="60" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<rect x="380" y="65" width="60" height="60" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<rect x="460" y="65" width="60" height="60" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<rect x="540" y="65" width="60" height="60" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="40" y="170" fill="#c8c8c8">After: two faces redrawn, the lamps' faces cached</text>
+<rect x="40" y="190" width="60" height="60" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="120" y="190" width="60" height="60" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="220" y="190" width="60" height="60" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="300" y="190" width="60" height="60" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="380" y="190" width="60" height="60" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="460" y="190" width="60" height="60" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="540" y="190" width="60" height="60" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="40" y="305" fill="#d9c591">Gold: close-up face for one of the two nearest lamps</text>
+<text x="40" y="332" fill="#8a8a84">Grey: the lamp's ordinary cube faces (dashed, the character left out)</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="28" text-anchor="middle" fill="#c8c8c8" font-size="16">One float carries the morph vertex count and the joint count</text>
+<text x="60" y="62" fill="#c8c8c8">Before: the integer was the float's value, count × 256 + joints</text>
+<line x1="60" y1="140" x2="660" y2="140" stroke="#8a8a84"/>
+<rect x="563" y="128" width="97" height="24" fill="none" stroke="#d9c591" stroke-dasharray="4 3"/>
+<line x1="563" y1="116" x2="563" y2="164" stroke="#d9c591"/>
+<text x="555" y="112" text-anchor="end" fill="#d9c591">Exact up to 2^24 = 16,777,216</text>
+<text x="612" y="112" text-anchor="middle" fill="#8a8a84" font-size="14">low bits lost</text>
+<line x1="581" y1="152" x2="581" y2="172" stroke="#c8c8c8"/>
+<text x="600" y="190" text-anchor="end" fill="#c8c8c8">Mara after F12: 67,885 vertices × 256 = 17,378,560</text>
+<text x="60" y="164" fill="#8a8a84" font-size="14">0</text>
+<text x="500" y="164" text-anchor="end" fill="#8a8a84" font-size="14">20 million at the right edge</text>
+<text x="60" y="228" fill="#c8c8c8">After: the integer is the float's bits, added to the bits of 1.0f</text>
+<rect x="60" y="244" width="440" height="34" fill="none" stroke="#c8c8c8"/>
+<rect x="500" y="244" width="160" height="34" fill="none" stroke="#d9c591"/>
+<text x="280" y="266" text-anchor="middle" fill="#c8c8c8">moved vertices (22 bits, below 4,194,304)</text>
+<text x="580" y="266" text-anchor="middle" fill="#d9c591">joints (8 bits)</text>
+<text x="60" y="306" fill="#8a8a84" font-size="14">0x3F800000 is added, so the result is always a normal float. 0.0f still means no morphs.</text>
+<text x="60" y="328" fill="#8a8a84" font-size="14">At 4,194,304 vertices or more the object is drawn unmorphed, never misread.</text>
+</svg>

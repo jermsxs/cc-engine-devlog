@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="14">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="30" y="36" fill="#c8c8c8">A hair a fifth of a pixel wide, drawn two ways</text>
+<text x="270" y="78" text-anchor="middle" fill="#8a8a84">hair on a pixel centre</text><text x="540" y="78" text-anchor="middle" fill="#8a8a84">hair between two centres</text>
+<rect x="170" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="220" y="95" width="50" height="50" fill="#d9c591" fill-opacity="1" stroke="#8a8a84" stroke-width="1"/>
+<rect x="270" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="320" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="240" y="89" width="10" height="62" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="270" y="168" text-anchor="middle" fill="#c8c8c8">one full pixel</text>
+<rect x="440" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="490" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="540" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="590" y="95" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="535" y="89" width="10" height="62" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="540" y="168" text-anchor="middle" fill="#c8c8c8">nothing</text>
+<rect x="170" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="220" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0.2" stroke="#8a8a84" stroke-width="1"/>
+<rect x="270" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="320" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="240" y="209" width="10" height="62" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="270" y="288" text-anchor="middle" fill="#c8c8c8">one pixel at 20 %</text>
+<rect x="440" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="490" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0.1" stroke="#8a8a84" stroke-width="1"/>
+<rect x="540" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0.1" stroke="#8a8a84" stroke-width="1"/>
+<rect x="590" y="215" width="50" height="50" fill="#d9c591" fill-opacity="0" stroke="#8a8a84" stroke-width="1"/>
+<rect x="535" y="209" width="10" height="62" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="540" y="288" text-anchor="middle" fill="#c8c8c8">two pixels at 10 %</text>
+<text x="20" y="125" fill="#c8c8c8">plain triangle</text><text x="20" y="245" fill="#c8c8c8">ribbon, coverage</text>
+</svg>

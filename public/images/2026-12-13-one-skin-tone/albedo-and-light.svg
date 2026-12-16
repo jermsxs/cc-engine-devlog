@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="40" fill="#c8c8c8" text-anchor="middle">A photograph records pigment and light together</text>
+<rect x="30" y="100" width="190" height="90" fill="none" stroke="#d9c591" stroke-width="2"/>
+<text x="125" y="140" fill="#c8c8c8" text-anchor="middle">Albedo</text><text x="125" y="165" fill="#8a8a84" text-anchor="middle">(pigment only)</text>
+<rect x="270" y="100" width="190" height="90" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="365" y="140" fill="#c8c8c8" text-anchor="middle">Light and shadow</text><text x="365" y="165" fill="#8a8a84" text-anchor="middle">(where the lamp is)</text>
+<rect x="510" y="100" width="180" height="90" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<text x="600" y="140" fill="#c8c8c8" text-anchor="middle">Pixel in a photograph</text><text x="600" y="165" fill="#8a8a84" text-anchor="middle">(both mixed)</text>
+<text x="245" y="152" fill="#c8c8c8" text-anchor="middle" font-size="24">×</text><text x="485" y="152" fill="#c8c8c8" text-anchor="middle" font-size="24">=</text>
+<text x="125" y="240" fill="#d9c591" text-anchor="middle">belongs in the colour map</text>
+<text x="365" y="240" fill="#8a8a84" text-anchor="middle">belongs in the renderer</text>
+<text x="600" y="240" fill="#8a8a84" text-anchor="middle">hard to split afterwards</text>
+<text x="360" y="300" fill="#c8c8c8" text-anchor="middle">Colour copied from a lit photograph carries the middle box with it,</text>
+<text x="360" y="324" fill="#c8c8c8" text-anchor="middle">and the renderer then applies light a second time.</text>
+</svg>

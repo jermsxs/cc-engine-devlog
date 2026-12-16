@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="40" y="32" fill="#c8c8c8">Offset at full jaw opening, in millimetres</text>
+<rect x="400" y="50" width="16" height="16" fill="#8a8a84"/>
+<text x="424" y="63" fill="#c8c8c8">the jaw</text>
+<rect x="520" y="50" width="16" height="16" fill="#d9c591"/>
+<text x="544" y="63" fill="#c8c8c8">the cheek wall</text>
+<line x1="40" y1="290" x2="680" y2="290" stroke="#c8c8c8" stroke-width="1"/>
+<rect x="95" y="289" width="50" height="1" fill="#8a8a84"/>
+<text x="120" y="280" text-anchor="middle" fill="#c8c8c8">0</text>
+<rect x="155" y="260" width="50" height="30" fill="#d9c591"/>
+<text x="180" y="252" text-anchor="middle" fill="#c8c8c8">3.3</text>
+<rect x="305" y="147" width="50" height="143" fill="#8a8a84"/>
+<text x="330" y="139" text-anchor="middle" fill="#c8c8c8">15.9</text>
+<rect x="365" y="97" width="50" height="193" fill="#d9c591"/>
+<text x="390" y="89" text-anchor="middle" fill="#c8c8c8">21.5</text>
+<rect x="515" y="117" width="50" height="173" fill="#8a8a84"/>
+<text x="540" y="109" text-anchor="middle" fill="#c8c8c8">19.2</text>
+<rect x="575" y="93" width="50" height="197" fill="#d9c591"/>
+<text x="600" y="85" text-anchor="middle" fill="#c8c8c8">21.9</text>
+<text x="150" y="318" text-anchor="middle" fill="#c8c8c8">inward</text>
+<text x="360" y="318" text-anchor="middle" fill="#c8c8c8">backward</text>
+<text x="570" y="318" text-anchor="middle" fill="#c8c8c8">downward</text>
+</svg>

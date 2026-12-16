@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="28" text-anchor="middle" fill="#c8c8c8" font-size="16">Skin redness against the reference photograph, by region (flash, front view)</text>
+<rect x="450" y="42" width="12" height="12" fill="none" stroke="#c8c8c8"/>
+<text x="470" y="53" fill="#c8c8c8">Before</text>
+<rect x="560" y="42" width="12" height="12" fill="#d9c591"/>
+<text x="580" y="53" fill="#d9c591">After</text>
+<line x1="420" y1="70" x2="420" y2="318" stroke="#8a8a84"/>
+<text x="20" y="92" fill="#c8c8c8">Forehead</text>
+<rect x="310" y="80" width="110" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="375" y="96" width="45" height="14" fill="#d9c591"/>
+<text x="304" y="92" text-anchor="end" fill="#8a8a84" font-size="14">−2.2</text>
+<text x="369" y="108" text-anchor="end" fill="#8a8a84" font-size="14">−0.9</text>
+<text x="20" y="132" fill="#c8c8c8">Cheek apple</text>
+<rect x="280" y="120" width="140" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="355" y="136" width="65" height="14" fill="#d9c591"/>
+<text x="274" y="132" text-anchor="end" fill="#8a8a84" font-size="14">−2.8</text>
+<text x="349" y="148" text-anchor="end" fill="#8a8a84" font-size="14">−1.3</text>
+<text x="20" y="172" fill="#c8c8c8">Under the eye</text>
+<rect x="305" y="160" width="115" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="380" y="176" width="40" height="14" fill="#d9c591"/>
+<text x="299" y="172" text-anchor="end" fill="#8a8a84" font-size="14">−2.3</text>
+<text x="374" y="188" text-anchor="end" fill="#8a8a84" font-size="14">−0.8</text>
+<text x="20" y="212" fill="#c8c8c8">Nose</text>
+<rect x="215" y="200" width="205" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="350" y="216" width="70" height="14" fill="#d9c591"/>
+<text x="209" y="212" text-anchor="end" fill="#8a8a84" font-size="14">−4.1</text>
+<text x="344" y="228" text-anchor="end" fill="#8a8a84" font-size="14">−1.4</text>
+<text x="20" y="252" fill="#c8c8c8">Upper lip</text>
+<rect x="145" y="240" width="275" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="405" y="256" width="15" height="14" fill="#d9c591"/>
+<text x="139" y="252" text-anchor="end" fill="#8a8a84" font-size="14">−5.5</text>
+<text x="399" y="268" text-anchor="end" fill="#8a8a84" font-size="14">−0.3</text>
+<text x="20" y="292" fill="#c8c8c8">Chin</text>
+<rect x="420" y="280" width="30" height="14" fill="none" stroke="#c8c8c8"/>
+<rect x="420" y="296" width="15" height="14" fill="#d9c591"/>
+<text x="456" y="292" fill="#8a8a84" font-size="14">+0.6</text>
+<text x="441" y="308" fill="#8a8a84" font-size="14">+0.3</text>
+<text x="420" y="342" text-anchor="middle" fill="#8a8a84" font-size="14">Difference in a* from the photograph, 0 = match</text>
+</svg>
