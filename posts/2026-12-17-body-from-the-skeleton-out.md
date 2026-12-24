@@ -80,4 +80,4 @@ The installed body is 362.9 mm across the hips at a height of 920 mm and has a s
 - **The fit is partial.** Only the legs and seat are fitted to the cadaver. The trunk and arms are not. The MRI volumes assume a stature of 1.64 m, and one hip number is about one standard deviation narrow against the data (81 mm against 88).
 - **A known fault in the wrap.** When the knee setting passes −20.5, the wrap slides some points along the inner thigh by up to 18 mm. The shape does not jump, but fine skin detail would slide with it.
 
-The next two posts cover how this body bends, [without collapse](/posts/2026-12-17-bends-without-collapse), and how its soft tissue moves, in [soft tissue in motion](/posts/2026-12-17-soft-tissue-in-motion).
+The next two posts cover how this body bends, [without collapse](/posts/2026-12-17-bends-without-collapse/), and how its soft tissue moves, in [soft tissue in motion](/posts/2026-12-17-soft-tissue-in-motion/).

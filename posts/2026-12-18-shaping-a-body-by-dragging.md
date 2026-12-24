@@ -92,4 +92,4 @@ The editor check uses injected input and not a real hand, so it proves the path 
 - **A number's own shape spills where it is wide.** The chest fat number moves the outer side of the chest by about 21 mm, and the seat's outer edge moves 16 mm. A drag at one place can change another place a little.
 - **The preview targets age.** They are laid on one build of the skin, so they must be laid again after the next build.
 
-How the shaped body moves is a separate problem, covered in [limbs that stay rigid](/posts/2026-12-18-limbs-that-stay-rigid).
+How the shaped body moves is a separate problem, covered in [limbs that stay rigid](/posts/2026-12-18-limbs-that-stay-rigid/).

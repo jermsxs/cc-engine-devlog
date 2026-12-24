@@ -9,7 +9,7 @@ cover: /images/2026-12-17-bends-without-collapse/bends-elbow-knee.jpg
 
 A character is a skin mesh driven by a skeleton. Where a joint bends, the standard way of moving the skin gives two faults that every game with characters has to deal with. The skin loses volume, so an elbow or a twisted wrist pinches. At a deep bend the skin of one part also goes through the skin of another: the forearm into the upper arm, the calf into the thigh, the hanging arm into the side of the chest.
 
-This post explains why these faults happen, and the three tools I used on the body from the [previous post](/posts/2026-12-17-body-from-the-skeleton-out): helper joints, corrective shapes and collision capsules.
+This post explains why these faults happen, and the three tools I used on the body from the [previous post](/posts/2026-12-17-body-from-the-skeleton-out/): helper joints, corrective shapes and collision capsules.
 
 > **In short**
 >
@@ -103,4 +103,4 @@ With the arms hanging, the body has a correction active on every frame, so its c
 - **Multi-joint poses are not.** The squat, the raised knee and a side bend are no better, and some are slightly worse.
 - **Smaller faults remain.** The front of a boot ankle keeps a crease. With the thigh raised 100° and the knee bent, a slit stays at the seat. The 130° knee keeps the angular front that skinning gives, and capsule coverage is low at the hands, feet and neck.
 
-The soft parts that move on top of the skeleton are the subject of [soft tissue in motion](/posts/2026-12-17-soft-tissue-in-motion).
+The soft parts that move on top of the skeleton are the subject of [soft tissue in motion](/posts/2026-12-17-soft-tissue-in-motion/).

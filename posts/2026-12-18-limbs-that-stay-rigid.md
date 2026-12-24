@@ -26,7 +26,7 @@ The measurement showed something I had not expected. Stretching was small. Clipp
 There are three separate things that can make a limb look wrong, and they have different causes.
 
 - **Stretch.** The distance between two points on the limb grows. In a skinned character the bones keep their length if the clips do not scale them, so stretch can only come from how the skin follows the bones.
-- **Volume change.** A bend or a twist makes the limb thinner or fatter than it should be. The [earlier post on joints](/posts/2026-12-17-bends-without-collapse) explains why plain skinning collapses and how helper joints reduce it.
+- **Volume change.** A bend or a twist makes the limb thinner or fatter than it should be. The [earlier post on joints](/posts/2026-12-17-bends-without-collapse/) explains why plain skinning collapses and how helper joints reduce it.
 - **Clipping.** Skin of one part ends up inside skin of another: a hand in a thigh, one thigh through the other, an arm in the chest.
 
 ## Measuring first
