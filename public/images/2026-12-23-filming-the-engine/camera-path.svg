@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>A camera path through keys</title><desc>A smooth curve runs through the camera keys; with a fixed time step the footage is even, and a step of 1/240 second played at 60 frames a second is four times slow motion.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a84"/></marker></defs>
+<text x="360" y="28" text-anchor="middle" fill="#c8c8c8">Keys on a path, sampled at a fixed step</text>
+<path d="M60,200 C130,60 150,60 220,90 S340,200 420,150 S560,40 650,70" fill="none" stroke="#d9c591" stroke-width="2"/>
+<circle cx="60" cy="200" r="6" fill="#0b0b0b" stroke="#c8c8c8" stroke-width="2"/>
+<text x="60" y="226" text-anchor="middle" fill="#c8c8c8">key 1</text>
+<circle cx="220" cy="90" r="6" fill="#0b0b0b" stroke="#c8c8c8" stroke-width="2"/>
+<text x="220" y="76" text-anchor="middle" fill="#c8c8c8">key 2</text>
+<circle cx="420" cy="150" r="6" fill="#0b0b0b" stroke="#c8c8c8" stroke-width="2"/>
+<text x="420" y="136" text-anchor="middle" fill="#c8c8c8">key 3</text>
+<circle cx="650" cy="70" r="6" fill="#0b0b0b" stroke="#c8c8c8" stroke-width="2"/>
+<text x="650" y="56" text-anchor="middle" fill="#c8c8c8">key 4</text>
+<line x1="60" y1="290" x2="650" y2="290" stroke="#8a8a84"/>
+<line x1="60.0" y1="282" x2="60.0" y2="298" stroke="#d9c591"/>
+<line x1="84.6" y1="282" x2="84.6" y2="298" stroke="#d9c591"/>
+<line x1="109.2" y1="282" x2="109.2" y2="298" stroke="#d9c591"/>
+<line x1="133.8" y1="282" x2="133.8" y2="298" stroke="#d9c591"/>
+<line x1="158.3" y1="282" x2="158.3" y2="298" stroke="#d9c591"/>
+<line x1="182.9" y1="282" x2="182.9" y2="298" stroke="#d9c591"/>
+<line x1="207.5" y1="282" x2="207.5" y2="298" stroke="#d9c591"/>
+<line x1="232.1" y1="282" x2="232.1" y2="298" stroke="#d9c591"/>
+<line x1="256.7" y1="282" x2="256.7" y2="298" stroke="#d9c591"/>
+<line x1="281.2" y1="282" x2="281.2" y2="298" stroke="#d9c591"/>
+<line x1="305.8" y1="282" x2="305.8" y2="298" stroke="#d9c591"/>
+<line x1="330.4" y1="282" x2="330.4" y2="298" stroke="#d9c591"/>
+<line x1="355.0" y1="282" x2="355.0" y2="298" stroke="#d9c591"/>
+<line x1="379.6" y1="282" x2="379.6" y2="298" stroke="#d9c591"/>
+<line x1="404.2" y1="282" x2="404.2" y2="298" stroke="#d9c591"/>
+<line x1="428.8" y1="282" x2="428.8" y2="298" stroke="#d9c591"/>
+<line x1="453.3" y1="282" x2="453.3" y2="298" stroke="#d9c591"/>
+<line x1="477.9" y1="282" x2="477.9" y2="298" stroke="#d9c591"/>
+<line x1="502.5" y1="282" x2="502.5" y2="298" stroke="#d9c591"/>
+<line x1="527.1" y1="282" x2="527.1" y2="298" stroke="#d9c591"/>
+<line x1="551.7" y1="282" x2="551.7" y2="298" stroke="#d9c591"/>
+<line x1="576.2" y1="282" x2="576.2" y2="298" stroke="#d9c591"/>
+<line x1="600.8" y1="282" x2="600.8" y2="298" stroke="#d9c591"/>
+<line x1="625.4" y1="282" x2="625.4" y2="298" stroke="#d9c591"/>
+<line x1="650.0" y1="282" x2="650.0" y2="298" stroke="#d9c591"/>
+<text x="360" y="325" text-anchor="middle" fill="#8a8a84">one saved frame at every step of 1/240 s; played at 60 frames a second, four times slower</text>
+</svg>

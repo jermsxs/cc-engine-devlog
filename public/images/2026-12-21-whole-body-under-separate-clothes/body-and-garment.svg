@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="185" y="50" font-size="16" fill="#d9c591" text-anchor="middle">Before: skin cut away</text>
+<text x="535" y="50" font-size="16" fill="#d9c591" text-anchor="middle">After: whole body, separate garment</text>
+<path d="M215.0 212.0 A60 60 0 1 1 215.0 108.0" fill="none" stroke="#c8c8c8" stroke-width="2.5"/>
+<path d="M221.0 97.6 A72 72 0 0 1 221.0 222.4" fill="none" stroke="#d9c591" stroke-width="2.5"/>
+<circle cx="535" cy="160" r="60" fill="none" stroke="#c8c8c8" stroke-width="2.5"/>
+<path d="M565.0 108.0 A60 60 0 0 1 565.0 212.0" fill="none" stroke="#8a8a84" stroke-width="2.5" stroke-dasharray="3 5"/>
+<path d="M571.0 97.6 A72 72 0 0 1 571.0 222.4" fill="none" stroke="#d9c591" stroke-width="2.5"/>
+<text x="185" y="270" font-size="14" fill="#c8c8c8" text-anchor="middle">The body ends where the garment starts;</text>
+<text x="185" y="290" font-size="14" fill="#c8c8c8" text-anchor="middle">its shape depends on the garment.</text>
+<text x="535" y="270" font-size="14" fill="#c8c8c8" text-anchor="middle">The body is complete. Dotted: covered skin,</text>
+<text x="535" y="290" font-size="14" fill="#c8c8c8" text-anchor="middle">kept in the file but not drawn.</text>
+<text x="185" y="238" font-size="13" fill="#8a8a84" text-anchor="middle">solid grey: skin   gold: garment</text>
+</svg>

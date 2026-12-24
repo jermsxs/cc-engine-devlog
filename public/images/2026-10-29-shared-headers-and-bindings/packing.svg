@@ -23,6 +23,7 @@
     <text x="324" y="125" fill="#8a8a84">padding</text>
     <text x="420" y="125">float2 b</text>
     <text x="196" y="225">float3 a</text>
+    <text x="356" y="225">float2 b</text>
     <text x="356" y="268" fill="#d9c591">float2 b, bytes 12 to 19</text>
   </g>
   <text x="360" y="320" font-size="15" fill="#d9c591" text-anchor="middle">The shader reads b at byte 16, but C++ wrote it at byte 12.</text>

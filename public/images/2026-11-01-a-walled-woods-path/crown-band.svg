@@ -6,7 +6,7 @@
   <line x1="40" y1="250" x2="690" y2="250" stroke="#8a8a84" stroke-width="2"/>
   <text x="360" y="225" text-anchor="middle" fill="#8a8a84">path, 2.5 m wide</text>
   <line x1="40" y1="178" x2="610" y2="178" stroke="#d9c591" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="690" y="170" text-anchor="end" fill="#d9c591">nearOffset</text>
+  <text x="690" y="170" text-anchor="end" fill="#d9c591">near limit</text>
   <circle cx="190" cy="180" r="54" fill="none" stroke="#c8c8c8" stroke-width="1.5" stroke-dasharray="4 3"/>
   <circle cx="190" cy="180" r="4" fill="#c8c8c8"/>
   <circle cx="500" cy="124" r="54" fill="none" stroke="#c8c8c8" stroke-width="1.5" stroke-dasharray="4 3"/>

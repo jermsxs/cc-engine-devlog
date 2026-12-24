@@ -1,91 +1,91 @@
 ---
-title: An immediate-mode editor with undo, and the pause in June
+title: Building an editor on my own immediate-mode UI library
 date: 2026-06-15
 order: 1
-summary: I built the first editor on my own immediate-mode UI library, with gizmos and command-based undo, and stopped on 15 June in the middle of a restyle.
-tags: editor, tools
+summary: The first editor: a UI library written from scratch, move/rotate/scale gizmos and command-based undo, left half-restyled when work paused on 15 June.
+topics: editor
 cover: /images/2026-06-15-an-editor-then-a-pause/editor-june.jpg
 ---
 
-With the hallway stored as an entity scene, I needed a way to change it that was faster than editing JSON by hand. Between 10 and 15 June I built an editor: a second executable that shares the engine's renderer and lets me select entities, move them, change their components and undo the changes. The work is in two commits. The first, `45dfe71` on 10 June, added 63 files and about 11,800 lines. The second, `10af3c2` on 15 June, touched 43 files and added about 5,800 lines. It was the last commit before a three-month pause.
+With the hallway stored as an entity scene, I needed a way to change it that was faster than editing JSON. Between 10 and 15 June I built an editor: a second executable that shares the engine's renderer and lets me select entities, move them, change their components and undo the changes. The first version was about 11,800 lines in 63 files, and the work of 15 June added about 5,800 more. It was the last work before a three-month pause.
 
-![The June editor with an outliner on the left, the corridor in the centre, an inspector on the right and tabs for Assets, Console, Validate, Profile and Mats at the bottom](/images/2026-06-15-an-editor-then-a-pause/editor-june.jpg "The editor on the last day of June work. The toolbar is a row of abbreviations (MOV, ROT, SCL, TOP, CMD). The notice at the upper right is an overlay message from the NVIDIA software on my machine and is not part of the editor.")
+An editor needs buttons, sliders, text fields, tree views and scrolling lists. The usual choice is a third-party UI library, but this project vendors no third-party code, so I wrote one. This post covers how it works and how the editor's undo is built.
 
-## Why I wrote my own UI library
+> **In short**
+>
+> - **Goal:** an editor that can select, move and edit the entities of the hallway and undo every change.
+> - **Approach:** an immediate-mode UI library of my own, drawn by the engine's renderer, and undo stored as before-and-after snapshots.
+> - **What worked:** a UI that cannot disagree with the data, a list that only builds the rows on screen, and undo that merges a drag into one step.
+> - **What did not:** the undo command type grew a new field for every component, and typed text lost letters when typing was fast.
+> - **Result:** a working editor with hierarchy, inspector, gizmos and undo. Work stopped on 15 June in the middle of a restyle.
 
-An editor needs buttons, sliders, text fields, tree views and scrolling lists. The usual choice is a third-party UI library. I do not vendor third-party code in this project, so the editor uses a UI library of my own. It started at about 600 lines in `Engine/UI/UI.cpp` and a 167-line header.
+![The June editor with an outliner on the left, the corridor in the centre, an inspector on the right and tabs for Assets, Console, Validate, Profile and Mats at the bottom](/images/2026-06-15-an-editor-then-a-pause/editor-june.jpg "The editor on 15 June. The toolbar is a row of abbreviations, and the notice at the upper right is an overlay from the NVIDIA software on my machine, not part of the editor.")
 
-The design question was whether to keep UI objects between frames or not.
+## Immediate mode against retained mode
+
+The design question was whether the UI keeps widget objects between frames.
 
 > **Background: retained-mode and immediate-mode UI**
 >
-> In a retained-mode UI, which is how most desktop toolkits work, the program creates a widget object once and the toolkit stores it in a tree. The program changes the object when its data changes and registers a callback to hear about clicks. The toolkit owns the widgets, lays them out and redraws them when needed. This works well for applications with fixed forms, but the application has to keep the widgets and its own data in step. A slider that shows the exposure holds a copy of the exposure, and a change from another source has to be pushed into the slider.
+> In a retained-mode UI, which is how most desktop toolkits work, the program creates a widget object once and the toolkit stores it in a tree. The program changes the object when its data changes and registers a callback to hear about clicks. This suits fixed forms, but the application has to keep the widgets and its own data in step. A slider that shows the exposure holds a copy of it, and a change from another source has to be pushed into the slider.
 >
-> In an immediate-mode UI there are no stored widget objects. In each frame, the code that wants a button calls a function:
+> In an immediate-mode UI no widget objects are stored. In each frame the code that wants a button calls a function:
 >
 > ```cpp
 > if (ui.Button(L"Save")) { SaveScene(); }
 > ```
 >
-> The call reserves a rectangle, finds out whether the mouse is over it and was released over it in this frame, records how to draw it, and returns true or false. At the end of the frame the library discards everything. The next frame asks again. The UI can never disagree with the data, because the slider reads the real exposure value in every frame. The cost is that all of the UI code runs every frame, so long lists need care.
+> The call reserves a rectangle, checks whether the mouse was released over it in this frame, records how to draw it, and returns true or false. At the end of the frame the library discards everything and the next frame asks again.
 
-![Two columns comparing retained mode, where widget objects live in a tree, with immediate mode, where a function call per frame draws and tests each widget](/images/2026-06-15-an-editor-then-a-pause/immediate-vs-retained.svg "The same button in both models. Retained mode stores state in the widget. Immediate mode stores it in the application.")
+![Two columns comparing retained mode, where widget objects live in a tree, with immediate mode, where a function call per frame draws and tests each widget](/images/2026-06-15-an-editor-then-a-pause/immediate-vs-retained.svg "The same button in both models: retained mode keeps state in the widget, immediate mode keeps it in the application.")
 
-### How my context works
+For an editor, immediate mode fits well. The UI can never disagree with the data, because a slider reads the real exposure value in every frame. The cost is that all UI code runs every frame, so long lists need care.
 
-The central class is `UI::Context`. At the start of a frame I give it the mouse and keyboard state and the window size. The application then calls widget functions: `Button`, `Checkbox`, `SliderFloat`, `DragFloat3`, `TextInput`, `TreeNode`, `Selectable` and `ColorEdit3`, plus layout calls such as `BeginPanel`, `Row` and `BeginHorizontal`. Each widget does three things.
+## How the library works
 
-1. **It reserves a rectangle.** A layout cursor moves down the current panel by the row height. A panel keeps its own cursor, content width and scroll offset.
-2. **It identifies itself and tests the mouse.** The widget needs an identity so that the library can remember that "this slider is being dragged" from one frame to the next without keeping an object. The identity is a 64-bit FNV-style hash of the label, chained with a seed that changes after every widget. Two widgets with the same label therefore get different identifiers as long as their order is the same each frame, and the seed is reset at the start of every frame. A click is a mouse press that made the widget active, followed by a release while the mouse is still over it.
-3. **It records draw commands.** The commands are plain structs: rectangle, line, text, image, push clip and pop clip. Nothing is drawn yet.
+The central class is `UI::Context`. At the start of a frame I give it the mouse and keyboard state and the window size. The application then calls widget functions such as `Button`, `Checkbox`, `SliderFloat`, `DragFloat3`, `TextInput` and `TreeNode`, plus layout calls such as `BeginPanel` and `Row`. Each widget does three things.
 
-At the end of the frame the renderer converts the list of commands to triangles on the CPU. Clipping to scroll areas happens in that conversion, so a panel that is scrolled does not draw rows outside its bounds. The vertices go into one buffer per frame in flight, and the whole UI is a single draw call with a small shader. The buffer holds at most 65,536 vertices, and primitives beyond that are dropped. The font is an atlas of 256 glyphs in a 16 by 16 grid of 24 by 24 pixel cells, rasterised from Arial with GDI at startup.
+1. **It reserves a rectangle.** A layout cursor moves down the current panel by the row height. Each panel keeps its own cursor, content width and scroll offset.
+2. **It identifies itself and tests the mouse.** The library must remember that "this slider is being dragged" from one frame to the next without keeping an object. The identity is a 64-bit hash of the label, chained with a seed that changes after every widget, so two widgets with the same label get different identifiers as long as their order is stable. A click is a press that made the widget active, followed by a release while the mouse is still over it.
+3. **It records draw commands.** These are plain structs: rectangle, line, text, image, and push and pop of a clip region. Nothing is drawn yet.
+
+At the end of the frame the renderer turns the command list into triangles on the CPU. Clipping to scroll areas happens in that step, so a scrolled panel draws nothing outside its bounds. The vertices go into one buffer per frame in flight, and the whole UI is a single draw call with a small shader. The buffer holds at most 65,536 vertices, and primitives beyond that are dropped. The font is an atlas of 256 glyphs in a 16 by 16 grid of 24 by 24 pixel cells, rasterised from Arial at startup.
 
 ### Long lists
 
-Immediate mode means that an outliner with a thousand entities would build a thousand rows in every frame. Most of those rows are outside the visible area. I wrote a function for this, `CalculateVirtualListRange`. It takes the item count, the row height, the scroll offset and the height of the viewport. It returns the first and last row to build, with a margin of four rows on both sides, and the heights of the two empty spacers that stand in for the rows above and below. For 1,000 entities in a 400-pixel panel with 22-pixel rows, it builds 29 rows. The cost of the list depends on the size of the viewport and not on the size of the scene.
-
-### What the first version got wrong
-
-The input state held one typed character per frame. Fast typing lost letters, and a typed letter could also fire a keyboard shortcut. I did not fix that in June. It is part of the usability work in the last post of this series.
+Immediate mode would build a thousand rows every frame for an outliner with a thousand entities, although nearly all of them are off screen. A function, `CalculateVirtualListRange`, takes the item count, the row height, the scroll offset and the viewport height. It returns the first and last row to build, with a margin of four rows on each side, and the heights of two empty spacers that stand in for the rows above and below. For 1,000 entities in a 400-pixel panel with 22-pixel rows it builds 29 rows. The cost of the list depends on the size of the viewport, not on the size of the scene.
 
 ## What the editor could do
 
-The screenshot shows the layout. From the code and the screenshot, the editor had:
+- **A scene hierarchy** with search and buttons to add, copy, delete and reparent entities.
+- **An inspector** with one section per component of the selected entity, and sliders for position, rotation, scale and material values.
+- **Viewport tools:** move, rotate and scale gizmos, local or world space, a grid, snapping, and perspective, top, front and side cameras.
+- **Bottom tabs** for the asset browser, console, validation, performance statistics and materials. The validation panel checks the scene and reports what is wrong with it.
+- **Scene saving and loading**, so a change in the editor becomes a file.
 
-- **A scene hierarchy** with search and buttons for add, copy, delete and reparent. In the screenshot it lists the loop's trim runs and lamp instances.
-- **An inspector** with one section per component of the selected entity, and sliders for position, rotation, scale, material response and similar values.
-- **Viewport tools.** Move, rotate and scale gizmos, local or world space, a grid, snapping, and camera modes for perspective, top, front and side views.
-- **Undo and redo**, described below.
-- **A command palette** and a toolbar, the row of abbreviations at the top of the screenshot.
-- **Bottom tabs** for the asset browser, the console, a validation panel, performance statistics and materials. The validation panel checks the scene and reports what is wrong with it.
-- **Scene saving and loading**, so that a change in the editor becomes a file.
-
-Behind this sits a large amount of tested code. The test file for the editor's diagnostics and models grew to about 1,500 lines in the first commit and by roughly another 1,200 in the second, and the UI library has its own tests. Most of the editor's behaviour is testable without opening a window, because the models for selection, scene files, validation and command history are separate from the drawing code.
+Most of the editor's behaviour can be tested without opening a window, because the models for selection, scene files, validation and command history are separate from the drawing code.
 
 ## Undo as stored commands
 
-Undo needs to restore the scene exactly. I used the command pattern: each edit is stored as an object that knows how to apply and how to reverse itself.
+Undo has to restore the scene exactly. I used the command pattern: each edit is an object that knows how to apply itself and how to reverse itself.
 
 > **Background: undo with before and after snapshots**
 >
-> One way to build undo is to write an inverse operation for every operation: "move by +1" is undone by "move by -1". It is easy to get wrong when an edit has side effects. A more robust way is to record state. When a field is edited, the command stores the component as it was before the edit and as it is after. Undo writes the "before" copy back, and redo writes the "after" copy.
+> One way to build undo is to write an inverse for every operation, so that "move by +1" is undone by "move by -1". This is easy to get wrong when an edit has side effects. A sturdier way is to record state. When a field is edited, the command stores the component as it was before and as it is after. Undo writes the "before" copy back, and redo writes the "after" copy.
 >
-> Two rules make the history usable. First, a drag produces many small edits, one per frame. Pressing Ctrl+Z forty times to undo one drag would be unusable, so consecutive edits of the same thing are merged. Second, when a new edit is made after an undo, the redo history no longer applies and is cleared.
+> Two rules keep the history usable. A drag produces one small edit per frame, and pressing Ctrl+Z forty times to undo one drag would be unusable, so consecutive edits of the same thing are combined into one. And when a new edit follows an undo, the redo history no longer applies and is cleared.
 
-In my `EditorCommandHistory`, a command carries an entity identifier, a kind, a label, and a before and after copy of the relevant component. Pushing a command first checks whether it can merge with the previous one. That is allowed when the entity, the kind and the label are all the same. The merged command keeps the original "before" and takes the new "after". If the result is a no-op, with before equal to after, the entry is removed. Every push clears the redo stack. Creating or deleting an entity, or a whole subtree of children, stores an `EntitySnapshot` of the affected entities, so that undo can bring them back with their identifiers.
+In my command history a command carries an entity identifier, a kind, a label, and a before and after copy of the component. A new command combines with the previous one when the entity, kind and label are all the same. The combined command keeps the original "before" and takes the new "after". If before and after end up equal, the entry is removed. Creating or deleting an entity, or a whole subtree of children, stores a snapshot of the affected entities so that undo brings them back with their identifiers.
 
-This worked, but it did not scale well. The command struct had nineteen kinds and a before and after field for each component type. Every new component meant new fields, a new case in the merge check and a new case in the apply code. In September I replaced it with one generic whole-entity snapshot, which I describe in the last post of this series, in the section on the editor core.
+## What did not hold up
 
-## The pause
+Two things were wrong, and I did not fix either in June.
 
-On 15 June I committed "editor work", and the history has no commit after it until 27 September. The commit was in the middle of a restyle. The screenshot shows it: buttons labelled with abbreviations, a tab strip at the bottom, panels that overlap, and a layout that was not finished. I did not write down why I stopped, so I will not give a reason here.
+- **Undo did not scale.** The command type had nineteen kinds and a before and after field for each component type. Every new component meant new fields, a new case in the merge check and a new case in the apply code. In September I replaced it with one generic whole-entity snapshot, described in [the post on the scriptable editor](/posts/2026-09-28-scriptable-editor/).
+- **Typing lost letters.** The input state held one typed character per frame, so fast typing dropped letters, and a typed letter could also fire a keyboard shortcut.
 
-At that point the project had:
+## Results
 
-- a DirectX 12 renderer with an HDR target, one shadow map and a post-process pass;
-- an entity scene with 14 component types, saved as JSON;
-- a glTF importer for static meshes;
-- an editor that mostly worked.
+On 15 June I stopped in the middle of a restyle. The screenshot shows it: buttons labelled with abbreviations, a tab strip at the bottom, overlapping panels and an unfinished layout. I have no record of why I stopped, so I will not give a reason. Work resumed on 27 September, which began by finishing this reskin.
 
-It did not have the look I was after. The lighting depended on shader code written for one corridor, the hallway had no authored props, and the player was kept inside hard-coded corridor bounds instead of colliding with real geometry. The next post covers the restart on 27 September, which began by finishing this reskin.
+At that point the project had a DirectX 12 renderer with an HDR target, one shadow map and a post-process pass, an entity scene with 14 component types saved as JSON, a glTF importer for static meshes, and an editor that mostly worked. It did not yet have the look I was after. The lighting depended on shader code written for one corridor, the hallway had no authored props, and the player was kept inside hard-coded corridor bounds instead of colliding with real geometry.

@@ -1,39 +1,45 @@
 ---
-title: Foliage-aware upscaling, and where the walking noise really is
+title: Marking foliage for the upscaler, and finding where noise sits
 date: 2026-11-08
 order: 1
-summary: I mark foliage pixels in the prepass so the upscaler can treat them separately, then measure where walking noise sits and drop a plan to thin far leaves.
-tags: renderer, foliage, performance
+summary: A foliage mask in the depth prepass lets the upscaler treat leaves differently. Measuring it showed where walking noise really is.
+topics: image, outdoors
 cover: /images/2026-11-08-foliage-aware-upscaling/fol-perf.jpg
 ---
 
-At Max the woods look settled. At the lower presets they do not, and the difference shows most while walking. I wanted to know why, and whether the upscaler could do better if it knew which pixels were foliage, instead of guessing from depth and contrast. This post covers the foliage mask I added for that, what it showed, and a plan that the measurements then removed.
+At the Max preset the woods look settled. At lower presets they do not, and the difference shows most while walking. I wanted to know why, and whether the upscaler would do better if it knew which pixels were foliage instead of guessing from depth and contrast. I added a foliage mask to find out. It gave a small gain, and it also showed that a plan I had for the far leaves would not help.
 
-## Why the lower presets struggle in a forest
-
-The presets render at a fraction of the output resolution and my temporal upscaler reconstructs the rest (described in [the temporal upscaler post](/posts/2026-11-05-temporal-upscaler/)). At 50% render scale, one render pixel covers four output pixels. A frame therefore draws a quarter to a half of the pixels that appear on screen, and the missing detail comes from history.
-
-> **Background: why thin features are hard to upscale.** A temporal upscaler places each frame's samples into an output-resolution history. Where the surface is continuous, such as ground or a wall, a handful of samples per pixel over several frames is enough, and the history is correct. A feature thinner than a pixel is different. A leaf edge, a blade of grass or a twig covers part of an output pixel, so a jittered sample hits it on some frames and misses it on others. The upscaler cannot tell a miss caused by jitter from a real change, so it either trusts the new frame, and the feature flickers, or trusts the history, and a feature that has really moved leaves a ghost.
+> **In short**
 >
-> I handle this with a thin-feature rule that keeps the history where nothing moves and the history agrees with the neighbourhood. [The thin-features post](/posts/2026-11-05-thin-features-and-dynamic-resolution/) describes it. The rule is a compromise, because it is exactly what produces ghosts when applied in motion.
+> - **Goal:** calmer walking at the lower presets, where the renderer draws fewer pixels than the screen shows.
+> - **Approach:** mark foliage pixels in the depth prepass, then let the temporal upscaler treat them differently in motion.
+> - **What worked:** letting foliage keep a third of the thin-feature rule while moving.
+> - **What did not:** separate motion weights for foliage and solids, a softer filter on moving foliage, and a plan to thin far leaves at low presets.
+> - **Result:** walking noise fell by 1.6% to 2.9%, and the noise was located on near foliage, not the far canopy.
 
-A forest is thousands of edges thinner than a pixel. That is why the lower presets are affected more than a hallway, where walls and floors dominate.
+## Why lower presets struggle in a forest
+
+The presets render at a fraction of the output resolution, and my temporal upscaler rebuilds the rest (see [the temporal upscaler post](/posts/2026-11-05-temporal-upscaler/)). At 50% render scale, one render pixel covers four output pixels, so the missing detail comes from earlier frames.
+
+> **Background: why thin features are hard to upscale.** A temporal upscaler places each frame's samples into a history at output resolution. On a continuous surface such as ground or a wall, a few samples per pixel over several frames are enough. A leaf edge, a blade of grass or a twig covers only part of an output pixel, so a jittered sample hits it on some frames and misses it on others. The upscaler cannot tell a jitter miss from a real change. If it trusts the new frame, the feature flickers. If it trusts the history, a feature that really moved leaves a ghost.
+>
+> I handle this with a thin-feature rule that keeps the history where nothing moves and the history agrees with its neighbourhood. [The thin-features post](/posts/2026-11-05-thin-features-and-dynamic-resolution/) describes it. In motion the rule produces ghosts, so it is a compromise.
+
+A forest is thousands of edges thinner than a pixel. A hallway, dominated by walls and floors, has far fewer.
 
 ## The foliage mask
 
-The engine's depth prepass already writes a triangle id for each plant pixel. The id comes from the plant triangle compaction I built for visibility culling. Its top bit now marks foliage on every cut-out (alpha-tested) pixel and every compacted plant triangle. The compaction pass masks the bit off, so nothing else reads a changed value. The upscaler reads the target and counts foliage among its 3 by 3 samples.
-
-In the image below, red marks the mask. Leaves, grass and ferns are marked. Trunks and the path's dirt are not.
+The depth prepass already writes a triangle id for each plant pixel. The top bit of that id now marks foliage on every cut-out (alpha-tested) pixel and every plant triangle that goes through the visibility compaction pass. The compaction pass masks the bit off, so nothing else sees a changed value. The upscaler reads the id target and counts how many of its 3 by 3 samples are foliage.
 
 ![The foliage mask at the path start](/images/2026-11-08-foliage-aware-upscaling/mask.jpg "The foliage mask at the path start, in red. Leaves, grass and ferns are marked. Trunks and the bare path are not.")
 
 ## What the mask showed
 
-Foliage covers 92% of the woods' screen and carries 94% of the walking noise. A foliage pixel is only about 30% noisier than a solid one. A per-pixel switch between foliage and solid has little to divide, because almost every pixel is foliage.
+Foliage covers 92% of the woods' screen and carries 94% of the walking noise. A foliage pixel is only about 30% noisier than a solid one, so a per-pixel switch between the two has little to divide: almost every pixel is foliage. Giving foliage and solid surfaces different motion weights and different history boxes moved the noise by under 2% either way.
 
-I measured this by giving foliage and solid surfaces different motion weights and different history boxes. The noise moved by under 2% either way.
+What helped was letting foliage keep part of the thin-feature rule while moving. In motion the clip box is narrow, so it drags a leaf's history toward each frame's few samples. Foliage now keeps a third of the rule there. The whole rule ghosted (noise 9.13 to 10.5).
 
-What did help was letting foliage keep part of the thin-feature rule while moving. In motion, the box is narrow, so it drags a leaf's history toward each frame's few samples. Foliage now keeps a third of the thin-feature rule there. At that share, the picture is calmer with no added error. Applying the whole rule ghosted (noise 9.13 to 10.5).
+Noise here is the measure from [the previous post](/posts/2026-11-07-far-leaves-in-motion/): the part of each frame-to-frame change in a steady walk that no blur of the true change explains, measured against converged still renders of the same poses.
 
 | Preset | Walking noise before | After | Error before | After |
 |---|---|---|---|---|
@@ -41,28 +47,24 @@ What did help was letting foliage keep part of the thin-feature rule while movin
 | Balanced (67%) | 8.70 | 8.49 | 12.59 | 12.59 |
 | Performance (50%) | 9.13 | 8.87 | 14.65 | 14.58 |
 
-The noise is the same measure as in [the previous day's post](/posts/2026-11-07-far-leaves-in-motion/): the part of each frame-to-frame change in a dolly walk that no blur of the true change explains, against fully converged stills of the same poses. The gain is small, 1.6% to 2.9%. It does not show in a single still image, only over frames.
+The gain is small, and it shows over frames, not in one still image.
 
-![Walking at Performance, same frame, before and after](/images/2026-11-08-foliage-aware-upscaling/fol-perf.jpg "Walking at Performance (50%), same frame. Left: before. Right: foliage-aware. The change shows over frames, not in one still.")
+![Walking at Performance, same frame, before and after](/images/2026-11-08-foliage-aware-upscaling/fol-perf.jpg "Walking at Performance, same frame. Left: before. Right: foliage-aware. The change shows over frames, not in one still.")
 
-To check that nothing else moved, I ran a live-wind dolly at 50%: flicker went from 3.13% to 3.05%. A real walk went from 10.50% to 10.42%. Moving detail was unchanged (1.29 and 1.28). The woods walk at Performance took 5.74 ms both before and after, run back to back, with no frame spikes, and native took 10.02 ms and passed. 125 of 125 tests pass.
+Other checks held. In a live-wind steady walk at 50%, flicker went from 3.13% to 3.05%, and on a real walk from 10.50% to 10.42%. Moving detail was unchanged (1.29 and 1.28). The woods walk at Performance cost 5.74 ms before and after, with no frame spikes.
 
-## Where the walking noise really is
+## A plan the measurements removed
 
-The mask suggested the next step. If foliage dominates the screen, then the content could be changed. Unreal's lower settings do this: they draw fewer, larger far leaves, so there is less sub-pixel foliage to reconstruct. My plan was to thin the far foliage at the lower presets the same way, which would also have made the frame faster.
+Foliage covers most of the screen, so I considered changing the content: draw fewer, larger far leaves at the lower presets, which would also make the frame faster. I measured before building it. The mesh quality setting already controls how far leaves are thinned, and at Low it keeps each leaf at 24 pixels on screen instead of 12, which thins the far leaves twice as hard. Walking noise at Performance was 8.85 at Max, 8.87 at Medium and 8.74 at Low, so Low gains 1.5%. The setting barely matters.
 
-I measured before building it. My mesh quality setting already controls how far leaves are thinned, and Low keeps each leaf at 24 pixels on screen, not 12, which thins the far leaves twice as aggressively. Walking noise at Performance was 8.85 with mesh quality Max, 8.87 at Medium and 8.74 at Low. Low gains 1.5%. The setting barely matters.
-
-The noise map explains why. In the image, red marks the change between two walking frames that the still renders do not explain.
+The noise map shows why. Red marks change between two walking frames that the still renders do not explain.
 
 ![Walking noise at Performance, in red](/images/2026-11-08-foliage-aware-upscaling/noise-map.jpg "Walking noise at Performance, in red. It sits on near leaves, grass and close bushes. The far canopy is calm.")
 
-It sits on near foliage: sunlit sapling leaves a metre or two from the camera, grass blades and close bushes. The far canopy is calm. By screen band, the bottom eighth is the noisiest, at 12.2 against 7.2 at the top, and carries 17% of the total.
+The noise sits on near foliage: sunlit sapling leaves a metre or two from the camera, grass blades and close bushes. The bottom eighth of the screen is the noisiest, at 12.2 against 7.2 at the top, and carries 17% of the total. Near foliage crosses the screen faster than anything else when the player walks, so the upscaler has the least usable history there. A pixel on a near leaf was a different surface a frame ago. Thinning far leaves would cost detail and fix nothing, so I dropped the plan.
 
-Near foliage crosses the screen faster than anything else when the player walks, so the upscaler has the least usable history there. A pixel on a near leaf was a different surface a frame ago. Thinning far leaves would cost detail and would fix nothing, so I dropped the plan. I also tried a softer reconstruction filter on moving foliage. It lowered the error (14.58 to between 14.15 and 14.30) but raised the noise (8.87 to between 9.00 and 9.30), so I dropped that too.
+I also tried a softer reconstruction filter on moving foliage. It lowered the error (14.58 to between 14.15 and 14.30) but raised the noise (8.87 to between 9.00 and 9.30), so I dropped it as well.
 
-## Results and next step
+## Results
 
-The mask is in and the walking noise is slightly lower at each preset, within the range above. The main result is a measurement: 92% of the picture is foliage, 94% of the noise is on foliage, and it sits where motion is fastest. The next step follows from that. Motion blur acts on exactly those fast pixels and leaves the calm far canopy and the still picture alone. [The next post](/posts/2026-11-08-motion-blur/) describes the per-pixel motion blur I built.
-
-DLSS remains an option if I decide to take on that one SDK.
+The mask is in, and walking noise is lower at each preset by 1.6% to 2.9%. The more useful result is the measurement: 92% of the picture is foliage, 94% of the noise is on foliage, and it sits where motion is fastest. That points at a different tool. Motion blur acts on exactly those fast pixels and leaves the calm far canopy and the still picture alone. [The next post](/posts/2026-11-08-motion-blur/) describes the per-pixel motion blur I built.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<text x="360" y="34" text-anchor="middle" fill="#c8c8c8">One cache folder, entries sorted by when they were last used</text>
+<text x="40" y="82" fill="#8a8a84">longest unused</text>
+<text x="680" y="82" text-anchor="end" fill="#8a8a84">used most recently</text>
+<rect x="40" y="100" width="70" height="70" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="120" y="100" width="70" height="70" fill="none" stroke="#8a8a84" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="200" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="280" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="360" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="440" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="520" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<rect x="600" y="100" width="70" height="70" fill="#d9c591" fill-opacity="0.35" stroke="#d9c591" stroke-width="2"/>
+<line x1="40" y1="196" x2="190" y2="196" stroke="#8a8a84" stroke-width="2"/>
+<text x="115" y="220" text-anchor="middle" fill="#8a8a84">deleted</text>
+<line x1="200" y1="196" x2="670" y2="196" stroke="#d9c591" stroke-width="2"/>
+<text x="435" y="220" text-anchor="middle" fill="#d9c591">kept: together they fit the size limit</text>
+<text x="40" y="270" fill="#c8c8c8">1. Delete entries nobody has used for 30 days.</text>
+<text x="40" y="296" fill="#c8c8c8">2. Then delete the longest unused until the rest fits the limit.</text>
+<text x="40" y="322" fill="#c8c8c8">3. The newest entry always stays.</text>
+</svg>

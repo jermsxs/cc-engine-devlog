@@ -4,10 +4,10 @@
 <text x="40" y="115" fill="#c8c8c8">Driver default</text>
 <rect x="300" y="98" width="300" height="26" fill="#8a8a84"/>
 <text x="612" y="116" fill="#c8c8c8">5 of 150</text>
-<text x="40" y="175" fill="#c8c8c8">Commit once, frame 10</text>
+<text x="40" y="175" fill="#c8c8c8">Finish once, frame 10</text>
 <rect x="300" y="158" width="225" height="26" fill="#8a8a84"/>
 <text x="537" y="176" fill="#c8c8c8">2 of 80</text>
-<text x="40" y="235" fill="#c8c8c8">Commit every 10 frames</text>
+<text x="40" y="235" fill="#c8c8c8">Finish every 10 frames</text>
 <rect x="300" y="218" width="204" height="26" fill="#8a8a84"/>
 <text x="516" y="236" fill="#c8c8c8">5 of 220</text>
 <text x="40" y="295" fill="#d9c591">Background work off</text>

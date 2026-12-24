@@ -1,61 +1,63 @@
 ---
-title: Choosing the join in play, and merging the foliage research
+title: Choosing the foliage join as a graphics setting, by playing it
 date: 2026-12-01
 order: 1
-summary: I walked the woods with the join on and off, found the join better, and merged the research branch to master with every prototype still behind an environment switch.
-tags: renderer, foliage
+summary: Flicker counts said the join steadies far foliage; walking the woods settled that it is worth shipping as a graphics setting, at about 2.1 ms.
+topics: outdoors, image
 cover: /images/2026-12-01-join-merged/still-off-join-before-after.jpg
 ---
 
-The measurements in [the earlier entries](/posts/2026-11-29-research-program/) said that the join steadies far foliage by more than an equally soft blur would, at a cost of about 2.1 ms at 1440p. They did not say whether it looks better when I play. A flicker number counts pixels that change, and it cannot tell me whether the remaining softness bothers me while I walk. On 2026-12-01 I played it and decided.
+A week of foliage research ended with a technique I called the join and a set of measurements for it. Measurements say what changes. They do not say whether the change is worth having when someone plays, and that decides whether a technique becomes a setting in the graphics menu or stays an experiment. A flicker count cannot tell me whether the softness that remains bothers me while I walk. So I played it, with the join on and off.
 
-![The far canopy with the join off, and the join before and after the cost work](/images/2026-12-01-join-merged/still-off-join-before-after.jpg "A still of the far canopy at 1.3 times. Left: join off. Middle: join before the cost work. Right: join after.")
+> **In short**
+>
+> - **Goal:** decide whether the join should become a player-facing graphics setting.
+> - **Approach:** measure flicker, detail and cost, then walk the woods with it on and off at my own settings.
+> - **What worked:** the join steadies far trees by more than an equally soft blur would, and no softness in the distant canopy bothered me in play.
+> - **What did not:** simpler alternatives, per-leaf history alone, extra samples alone and coverage masks, each gave less for the cost.
+> - **Result:** I chose the join. It costs about 2.1 ms at 1440p against a target of 1.5 ms, and it still runs behind switches until the menu option exists.
 
-## What I compared
+![The far canopy with the join off, and the join before and after the cost work](/images/2026-12-01-join-merged/still-off-join-before-after.jpg "A still of the far canopy at 1.3 times. Left: join off. Middle: join before its cost was reduced. Right: join after.")
 
-I walked the woods with the join on and off, at my own graphics settings. With the join on, the far trees were steadier. The measurements allowed for a few per cent of lost fine detail, and no softness in the distant canopy bothered me. I preferred the join and asked for it on master.
+## What the join fixes
 
-This is a judgement of one person, and I describe it as that. The measurements say what changes, and the play decides whether the change is worth it, so I used both.
+Far foliage flickers because it is undersampled. A leaf narrower than a pixel is hit or missed by the pixel's single visibility sample, so one frame shows the leaf and the next shows the sky behind it. The temporal resolve blends frames to smooth this out, but it cannot recover coverage that no sample ever saw. While the camera moves it has to weight the newest frame heavily, which leaves about eight times the noise of a still picture ([how I measured flicker](/posts/2026-11-10-what-flickers-measured/)).
 
-## A command that started the wrong game
+Two cheaper ideas each fell short:
 
-The command I used first to try the join started the game from the repository root. The game then took that checkout as its home. It loaded four scenes instead of one, and it read its shaders from a checkout that did not have the leaf-history shader, so it looked frozen.
+- **A steady colour per leaf, stored in a table.** This removed only the shading part of the flicker. Most of it came from which leaf wins the pixel.
+- **More visibility samples.** Without care they act as a blur.
 
-I replaced it with a scratch script (`Saved/LeafHistory/try-join.ps1 -Mode join|off`) that starts the game from the research build's own folder, with a copy of my settings. In both modes the game reached the woods within seconds with no errors in the log. This is the same lesson as in earlier measurements: run the game from the build folder, not from the repository root.
+The join combines them. It takes two samples inside each pixel, placed at the offsets the temporal jitter already uses, and colours each sample from the steady table entry of the leaf it hits ([how the join works](/posts/2026-11-27-the-join/)). A leaf that one sample misses is often caught by the other, and its colour does not change from frame to frame.
 
-## What I merged
+![One sample per pixel against two samples at the jitter offsets](/images/2026-12-01-join-merged/samples-per-pixel.svg "With one sample the pixel flips between leaf and sky. With two samples placed at the jitter offsets, one of them usually hits.")
 
-I merged the branch `render/leaf-history` into `master` as it stands. It contains every prototype from the research: visibility samples, leaf history, the join and coverage masks. They still run only behind their environment switches, so the game as I play it by default does not change.
+## Measuring it fairly
 
-To try the join, until it is a menu option, I set three variables and start the game from the build folder:
+A plain count of pixels that flip sign rewards blur, because a blurred picture flickers less. To remove that, I compare the join against a blur with the same loss of detail. At two samples the join gave 22 to 37 % fewer sign flips than the equally soft blur, with 2 to 9 % loss of fine detail.
 
-```
-CC_LEAF_HISTORY=1
-CC_VISIBILITY_SAMPLES=2
-CC_LEAF_HISTORY_JOIN=2
-```
+Cost fell too. The join first cost +2.8 ms, and removing the table's update pass and visiting it once per wave brought it to +2.0 ms with the picture measured as unchanged. Making the table repeatable, so that two runs of the same build agree, added about 0.1 ms ([the cost work](/posts/2026-11-28-join-cost/)).
 
-I checked these points before the merge:
+A simulator study then proposed a rival, a union of coverage masks, which beat four samples on leaves up to 1 px. In the engine the far leaves are 6 to 12 px and the colour is a neighbour mean, so that method cost more, softened more and steadied less than the join. It is dropped, and I kept a method lesson from it: judge any flicker reduction against an equally soft blur.
 
-- **Default frames.** Of the existing files the branch changes, the frame and pipeline code runs nothing new unless a switch is set. The one exception is the timestamp marks for unused slots, which add up to 12 GPU timestamps per frame.
-- **The leaf key.** The visibility command record uses what was padding for the leaf key. It is filled only when `CC_LEAF_HISTORY` is set.
-- **Conflicts.** `master` had not moved since the branch started, so the merge had no conflicts.
-- **After the merge.** The diary entry records a Release build and the 129-test suite for the merge but not their results, so I do not quote any here.
+## Playing it
 
-## What the research found
+I walked the woods with the join on and off, at my own graphics settings. With it on, the far trees were steadier. The measurements allowed for a few per cent of lost detail, and I could not see softness in the distant canopy that bothered me. I preferred the join.
 
-The research ran from 2026-11-25 to 2026-11-29. In short:
+That is the judgement of one person, and I record it as one. The measurements say what changes, and playing decides whether the trade is worth making, so a setting needs both.
 
-- **Far foliage flickers because it is undersampled.** A leaf that is narrower than a pixel is hit or missed by the one visibility sample, and the temporal resolve cannot recover coverage that no sample saw. In motion the resolve has to weight the newest frame heavily, which leaves about eight times the variance of a still picture ([the entry on measuring flicker](/posts/2026-11-10-what-flickers-measured/) and [the research program](/posts/2026-11-29-research-program/)).
-- **Per-leaf history helped a little and softened the picture.** Giving each leaf a steady colour in a table removed only the shading part of the flicker. Most of it came from which leaf wins a pixel ([leaf history](/posts/2026-11-27-leaf-history/)).
-- **Extra visibility samples were mostly a blur** until they were placed inside the pixel at the temporal jitter's own offsets and coloured from the leaf table. That combination is the join, which gave 22 to 37 % fewer sign flips than an equally soft blur at two samples, with 2 to 9 % loss of detail ([the join](/posts/2026-11-27-the-join/)).
-- **The join's cost fell from +2.8 ms to +2.0 ms** by removing the table's update pass and visiting it once per wave, with the picture measured as unchanged. Making the table repeatable cost about 0.1 ms and brought run-to-run differences to the engine's own floor ([the cost entry](/posts/2026-11-28-join-cost/)).
-- **A simulator study found a method that the engine did not need.** A union of 64-point coverage masks beat four samples in the simulator for leaves up to 1 px. In the engine the far leaves are 6 to 12 px and the colour is a neighbour mean, so the mask pass cost more, softened more and steadied less than the join.
+## Making it a setting
 
-The program also left a method lesson that I want to keep. A supersampled truth has to be finer than any grid the estimator uses, and an engine result has to be measured against an equally soft blur, since a plain flicker count rewards blur.
+The join is not yet in the menu. For now it is turned on by three engine switches, which enable the leaf table, set two visibility samples and select the join mode. Every other prototype from the research still runs only behind its own switch, so a default session is unchanged.
 
-## Open issues
+Three pieces of work stand between the join and a menu entry:
 
-- **The join is still behind environment switches.** The next step is a graphics option, with a default chosen for each preset.
-- **The cost is +2.1 ms at two samples,** and my target was +1.5 ms. Bringing it closer needs work on the two-sample prepass, the centre copy and the lit pass's depth test. I will measure the option with `Check-FrameSpikes.ps1` and the woods benchmark like any change to the default path.
-- **One hypothesis is untested.** The join's leaf-table colour combined with an exact mask cover could do better than either part. It only makes sense if the mask pass becomes cheaper than its 2.65 ms vertex floor.
+- **The option itself,** with a default chosen for each graphics preset.
+- **A lower cost.** My target is +1.5 ms. Closing the gap needs work on the two-sample prepass, the copy of the centre sample and the depth test in the lit pass.
+- **The same checks as any default-path change,** meaning a per-frame walk test for spikes and the woods benchmark.
+
+One idea is untested. The join's leaf-table colour could be combined with the exact coverage that the mask method computes, in place of two point samples. It only makes sense if the mask pass becomes cheaper than its 2.65 ms vertex floor.
+
+## Results
+
+The join is the foliage technique I chose to offer. It reduces far-foliage flicker by more than a blur would, loses 2 to 9 % of fine detail and costs about 2.1 ms at 1440p in the woods at two samples. Its remaining limits are that cost, which is above the 1.5 ms I want, and that it is not yet a setting a player can choose.

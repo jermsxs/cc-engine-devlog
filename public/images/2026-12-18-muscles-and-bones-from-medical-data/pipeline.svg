@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<rect x="28" y="110" width="148" height="110" rx="4" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="102" y="148" font-size="15" fill="#d9c591" text-anchor="middle">BodyParts3D</text>
+<text x="102" y="172" font-size="15" fill="#c8c8c8" text-anchor="middle">1,258 parts from</text>
+<text x="102" y="196" font-size="15" fill="#c8c8c8" text-anchor="middle">one body scan</text>
+<path d="M180 165 L196 165 M190 159 L196 165 L190 171" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="200" y="110" width="148" height="110" rx="4" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="274" y="148" font-size="15" fill="#d9c591" text-anchor="middle">Carried onto</text>
+<text x="274" y="172" font-size="15" fill="#c8c8c8" text-anchor="middle">the figure by</text>
+<text x="274" y="196" font-size="15" fill="#c8c8c8" text-anchor="middle">matching joints</text>
+<path d="M352 165 L368 165 M362 159 L368 165 L362 171" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="372" y="110" width="148" height="110" rx="4" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="446" y="148" font-size="15" fill="#d9c591" text-anchor="middle">Sized to women</text>
+<text x="446" y="172" font-size="15" fill="#c8c8c8" text-anchor="middle">from CT areas</text>
+<text x="446" y="196" font-size="15" fill="#c8c8c8" text-anchor="middle">and MRI volumes</text>
+<path d="M524 165 L540 165 M534 159 L540 165 L534 171" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<rect x="544" y="110" width="148" height="110" rx="4" fill="none" stroke="#c8c8c8" stroke-width="1.5"/>
+<text x="618" y="148" font-size="15" fill="#d9c591" text-anchor="middle">Checked</text>
+<text x="618" y="172" font-size="15" fill="#c8c8c8" text-anchor="middle">muscle by muscle</text>
+<text x="618" y="196" font-size="15" fill="#c8c8c8" text-anchor="middle">against its source</text>
+<text x="360" y="60" font-size="16" fill="#c8c8c8" text-anchor="middle">From an anatomical dataset to a muscle of the right size</text>
+<text x="360" y="280" font-size="14" fill="#8a8a84" text-anchor="middle">The dataset gives the shape; published measurements of women give the size.</text>
+</svg>

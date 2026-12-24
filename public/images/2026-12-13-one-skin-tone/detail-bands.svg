@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif" font-size="15">
 <rect width="720" height="360" fill="#0b0b0b"/>
 <text x="360" y="28" fill="#c8c8c8" text-anchor="middle">Fine skin detail of the colour map, spread of the log luma band (x1000)</text>
-<rect x="70" y="46" width="16" height="16" fill="#8a8a84"/><text x="94" y="60" fill="#c8c8c8" font-size="14">Before DM18</text>
-<rect x="280" y="46" width="16" height="16" fill="none" stroke="#c8c8c8" stroke-width="2"/><text x="304" y="60" fill="#c8c8c8" font-size="14">DM25 in game</text>
-<rect x="490" y="46" width="16" height="16" fill="#d9c591"/><text x="514" y="60" fill="#c8c8c8" font-size="14">DM26 in game</text>
+<rect x="70" y="46" width="16" height="16" fill="#8a8a84"/><text x="94" y="60" fill="#c8c8c8" font-size="14">Before the fixes</text>
+<rect x="280" y="46" width="16" height="16" fill="none" stroke="#c8c8c8" stroke-width="2"/><text x="304" y="60" fill="#c8c8c8" font-size="14">Previous change</text>
+<rect x="490" y="46" width="16" height="16" fill="#d9c591"/><text x="514" y="60" fill="#c8c8c8" font-size="14">This change</text>
 <line x1="60" y1="290" x2="680" y2="290" stroke="#8a8a84"/>
 <text x="170" y="314" fill="#8a8a84" text-anchor="middle">0.15 to 0.4 mm</text>
 <rect x="104" y="139" width="40" height="151" fill="#8a8a84"/><text x="124" y="133" fill="#c8c8c8" font-size="14" text-anchor="middle">25.1</text>

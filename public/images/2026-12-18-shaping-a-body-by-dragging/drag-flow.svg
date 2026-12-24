@@ -1,0 +1,31 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>The steps of a drag</title><desc>Five steps: press on the skin, ask for a move along the normal, solve for the anatomy numbers, preview with morph targets, and rebuild the exact skin on release.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">One drag, from the press to the exact skin</text>
+<rect x="10" y="120" width="124" height="100" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="72" y="156" text-anchor="middle" fill="#c8c8c8" font-size="14">Press on</text>
+<text x="72" y="178" text-anchor="middle" fill="#c8c8c8" font-size="14">the skin</text>
+<text x="72" y="200" text-anchor="middle" fill="#8a8a84" font-size="14">(pick a place)</text>
+<line x1="137" y1="170" x2="151" y2="170" stroke="#8a8a84"/><polygon points="151,166 151,174 156,170" fill="#8a8a84"/>
+<rect x="154" y="120" width="124" height="100" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="216" y="156" text-anchor="middle" fill="#c8c8c8" font-size="14">Ask for a move</text>
+<text x="216" y="178" text-anchor="middle" fill="#c8c8c8" font-size="14">of d mm along</text>
+<text x="216" y="200" text-anchor="middle" fill="#8a8a84" font-size="14">the surface normal</text>
+<line x1="281" y1="170" x2="295" y2="170" stroke="#8a8a84"/><polygon points="295,166 295,174 300,170" fill="#8a8a84"/>
+<rect x="298" y="120" width="124" height="100" rx="4" fill="none" stroke="#d9c591" stroke-width="1.5"/>
+<text x="360" y="156" text-anchor="middle" fill="#c8c8c8" font-size="14">Solve for the</text>
+<text x="360" y="178" text-anchor="middle" fill="#c8c8c8" font-size="14">anatomy numbers</text>
+<text x="360" y="200" text-anchor="middle" fill="#8a8a84" font-size="14">(least squares)</text>
+<line x1="425" y1="170" x2="439" y2="170" stroke="#8a8a84"/><polygon points="439,166 439,174 444,170" fill="#8a8a84"/>
+<rect x="442" y="120" width="124" height="100" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="504" y="156" text-anchor="middle" fill="#c8c8c8" font-size="14">Preview with</text>
+<text x="504" y="178" text-anchor="middle" fill="#c8c8c8" font-size="14">morph targets</text>
+<text x="504" y="200" text-anchor="middle" fill="#8a8a84" font-size="14">in the same frame</text>
+<line x1="569" y1="170" x2="583" y2="170" stroke="#8a8a84"/><polygon points="583,166 583,174 588,170" fill="#8a8a84"/>
+<rect x="586" y="120" width="124" height="100" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="648" y="156" text-anchor="middle" fill="#c8c8c8" font-size="14">Release:</text>
+<text x="648" y="178" text-anchor="middle" fill="#c8c8c8" font-size="14">exact skin,</text>
+<text x="648" y="200" text-anchor="middle" fill="#8a8a84" font-size="14">one undo step</text>
+<text x="360" y="275" text-anchor="middle" fill="#8a8a84" font-size="14">The preview needs no solve of the skin itself: it blends stored offsets.</text>
+<text x="360" y="300" text-anchor="middle" fill="#8a8a84" font-size="14">The exact skin is rebuilt once the hand rests.</text>
+</svg>

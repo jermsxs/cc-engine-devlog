@@ -6,16 +6,51 @@ import { Marked } from 'marked';
 
 const SITE = {
   title: 'CC Engine Dev Diary',
-  tagline: 'Notes from building a survival-horror engine from scratch in C++ and DirectX 12.',
+  tagline: 'Building a survival-horror engine from scratch in C++20 and DirectX 12.',
   url: 'https://cc-engine-devlog.vercel.app',
 };
-const PER_PAGE = 8;
+
+// The topics posts are filed under. A post's first topic is its home.
+// "start" lists the entries shown first and "face" the entry whose picture stands for the topic.
+const TOPICS = [
+  { id: 'lighting', face: '2026-09-28-shadows', title: 'Lighting and shadows', text: 'Lamps, sunlight, baked light, reflections and ray-traced shadows.', start: ['2026-10-03-lightmaps', '2026-10-03-clustered-lighting', '2026-12-09-ray-traced-shadows'] },
+  { id: 'image', face: '2026-11-24-lens-and-bokeh', title: 'Camera and image quality', text: 'Anti-aliasing, upscaling, exposure, lenses and motion blur.', start: ['2026-11-05-temporal-upscaler', '2026-11-24-lens-and-bokeh', '2026-11-08-motion-blur'] },
+  { id: 'materials', title: 'Materials and surfaces', text: 'Physically based surfaces, wear and grime, decals and texture streaming.', start: ['2026-10-02-surfaces-with-depth', '2026-10-19-re-style-materials', '2026-10-19-streaming-and-scanned-decals'] },
+  { id: 'outdoors', title: 'Outdoors, foliage and weather', text: 'Woods, leaves, wind, volumetric clouds, rain and lightning.', start: ['2026-10-25-woods-at-night', '2026-10-26-a-wet-world', '2026-11-08-wind-and-swaying-shadows'] },
+  { id: 'faces', face: '2026-12-11-the-measured-human', title: 'Characters: face and skin', text: 'Building a realistic face, from bone structure to pores, eyes and teeth.', start: ['2026-12-02-character-tool', '2026-12-06-one-smooth-face-solve', '2026-12-07-skin-and-eyes-solved'] },
+  { id: 'hair', title: 'Characters: hair', text: 'Hair as strands: growth, physics, light and shadow.', start: ['2026-12-07-hair-engine', '2026-12-08-hair-physics-and-shadow', '2026-12-08-strands-as-curves'] },
+  { id: 'body', face: '2026-12-23-clothes-that-stay-whole', title: 'Characters: body and clothing', text: 'Anatomy, deformation, and cloth simulated by a neural network.', start: ['2026-12-17-body-from-the-skeleton-out', '2026-12-21-a-neural-network-for-cloth', '2026-12-23-clothes-that-stay-whole'] },
+  { id: 'gameplay', face: '2026-10-13-the-enemy', title: 'Gameplay, physics and animation', text: 'Player movement, rigid bodies, C# scripting, skeletons and an enemy.', start: ['2026-10-05-physics-carry-throw', '2026-10-01-csharp-scripting', '2026-10-12-skeletons'] },
+  { id: 'performance', face: '2026-10-27-only-what-can-be-seen', title: 'Performance', text: 'Profiling, culling, caching and finding the causes of stutter.', start: ['2026-12-10-finding-the-stutter', '2026-10-27-only-what-can-be-seen', '2026-10-20-sweeps-and-machine-load'] },
+  { id: 'gpu', face: '2026-10-29-shader-registry-live-reload', title: 'Shaders and GPU computing', text: 'The shader pipeline, wave operations, CUDA and small neural networks.', start: ['2026-10-28-a-shader-layer-over-dxc', '2026-12-09-cuda-reference-renderer', '2026-12-10-learned-hair-correction'] },
+  { id: 'editor', title: 'Editor and tools', text: 'The scene editor, its own UI library, asset viewers and automation.', start: ['2026-09-29-a-new-editor', '2026-09-28-scriptable-editor', '2026-10-29-shader-registry-live-reload'] },
+  { id: 'scenes', title: 'Scenes and assets', text: 'The hallway, the house and the asset pipeline behind them.', start: ['2026-10-01-building-a-house', '2026-10-02-furnishing-the-house', '2026-10-08-production-assets'] },
+  { id: 'project', face: '2026-06-06-starting-from-scratch', title: 'Project overview', text: 'Goals, direction and what the project has taught me.', start: [] },
+];
+const topicById = new Map(TOPICS.map((t) => [t.id, t]));
+
+// The entries shown first on the home page.
+const HIGHLIGHTS = [
+  '2026-10-25-woods-at-night',
+  '2026-11-05-temporal-upscaler',
+  '2026-12-07-hair-engine',
+  '2026-10-20-sun-through-the-blinds',
+  '2026-12-21-a-neural-network-for-cloth',
+  '2026-09-29-a-new-editor',
+];
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
 const warnings = [];
 
 // --- front matter -----------------------------------------------------------
+
+function parseTopics(value, file) {
+  const topics = (value ?? '').split(',').map((t) => t.trim()).filter(Boolean);
+  if (!topics.length) throw new Error(`${file}: front matter needs "topics"`);
+  for (const t of topics) if (!topicById.has(t)) throw new Error(`${file}: unknown topic "${t}"`);
+  return topics;
+}
 
 function parsePost(file) {
   const raw = readFileSync(join(ROOT, 'posts', file), 'utf8').replace(/\r\n/g, '\n');
@@ -38,7 +73,7 @@ function parsePost(file) {
     date: meta.date,
     summary: meta.summary,
     order: Number(meta.order ?? 0),
-    tags: (meta.tags ?? '').split(',').map((t) => t.trim()).filter(Boolean),
+    topics: parseTopics(meta.topics, file),
     cover: meta.cover ?? '',
     body: match[2],
   };
@@ -55,8 +90,13 @@ function checkAsset(href, slug) {
   }
 }
 
-function makeMarked(slug) {
+const plain = (md) => md.replace(/[`*_]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+const slugify = (s) => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+
+// Parses one Markdown document. "headings" is filled with its sections, for the contents list.
+function makeMarked(slug, headings = []) {
   const marked = new Marked({ gfm: true });
+  const used = new Map();
   marked.use({
     renderer: {
       // A paragraph that holds only an image becomes a figure; the image title is its caption.
@@ -67,13 +107,22 @@ function makeMarked(slug) {
         const caption = only.title ? `<figcaption>${escapeHtml(only.title)}</figcaption>` : '';
         return `<figure><a href="${only.href}" target="_blank" rel="noopener"><img src="${only.href}" alt="${escapeHtml(only.text)}" loading="lazy" decoding="async"></a>${caption}</figure>\n`;
       },
+      heading(token) {
+        const base = slugify(token.text);
+        const n = used.get(base) ?? 0;
+        used.set(base, n + 1);
+        const id = n ? `${base}-${n + 1}` : base;
+        headings.push({ depth: token.depth, id, text: plain(token.text) });
+        return `<h${token.depth} id="${id}">${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`;
+      },
       image(token) {
         checkAsset(token.href, slug);
         return `<img src="${token.href}" alt="${escapeHtml(token.text)}" loading="lazy" decoding="async">`;
       },
-      // "> **Background: ...**" blockquotes become boxed explanations.
+      // "> **In short**" becomes the summary box, and "> **Background: ...**" a boxed explanation.
       blockquote(token) {
         const inner = this.parser.parse(token.tokens);
+        if (/^<p><strong>In short/i.test(inner)) return `<section class="in-short">\n${inner}</section>\n`;
         const cls = /^<p><strong>(Background|Concept|In practice|Theory|Note|How it works)\b/i.test(inner) ? ' class="aside"' : '';
         return `<blockquote${cls}>\n${inner}</blockquote>\n`;
       },
@@ -88,65 +137,55 @@ function makeMarked(slug) {
 // --- templates ---------------------------------------------------------------
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const parts = (iso) => iso.split('-').map(Number);
 const formatDate = (iso) => {
   const [y, m, d] = parts(iso);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 };
-const dayHeader = (iso) => {
-  const [y, m, d] = parts(iso);
-  return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${MONTHS[m - 1]} ${d}, ${y}`;
-};
+const time = (iso) => `<time datetime="${iso}">${formatDate(iso)}</time>`;
+const count = (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
+const postUrl = (p) => `/posts/${p.slug}/`;
+const topicUrl = (t) => `/topics/${t.id}/`;
 
-function sidebar(posts, current) {
-  const byMonth = new Map();
-  for (const p of [...posts].reverse()) {
-    const [y, m] = parts(p.date);
-    const key = `${y}-${m}`;
-    if (!byMonth.has(key)) byMonth.set(key, { label: `${MONTHS[m - 1]} ${y}`, list: [] });
-    byMonth.get(key).list.push(p);
-  }
-  const currentMonth = current ? (([y, m]) => `${y}-${m}`)(parts(current.date)) : [...byMonth.keys()][0];
-  const archive = [...byMonth]
-    .map(
-      ([key, { label, list }]) => `<details${key === currentMonth ? ' open' : ''}><summary>${label} <span class="count">(${list.length})</span></summary><ul>
-${list.map((p) => `<li>${current && p.slug === current.slug ? `<strong>${escapeHtml(p.title)}</strong>` : `<a href="/posts/${p.slug}/">${escapeHtml(p.title)}</a>`}</li>`).join('\n')}
-</ul></details>`
-    )
-    .join('\n');
-  const tagCounts = new Map();
-  for (const p of posts) for (const t of p.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
-  const labels = [...tagCounts]
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([t, n]) => `<li><a href="/labels/${t}/">${escapeHtml(t)}</a> <span class="count">(${n})</span></li>`)
-    .join('\n');
-  return `<aside class="sidebar">
-<section>
-<h2>About</h2>
-<p>I'm building the CC Horror Engine, a survival-horror engine and editor written from scratch in C++20 and DirectX 12. This is my working diary: what I built each day, how it works, and what went wrong.</p>
-<p><a href="/about/">More about the engine</a></p>
-</section>
-<section>
-<h2>Blog archive</h2>
-${archive}
-</section>
-<section>
-<h2>Labels</h2>
-<ul class="labels">
-${labels}
-</ul>
-</section>
-<section>
-<h2>Subscribe</h2>
-<p><a href="/feed.xml">Posts (RSS)</a></p>
-</section>
-</aside>`;
+// Cards use the prepared crop in public/thumbs (see tools/make-thumbs.py), or the cover when there is none.
+function thumbnail(p) {
+  const prepared = `/thumbs/${p.slug}.jpg`;
+  const src = existsSync(join(ROOT, 'public', prepared)) ? prepared : p.cover;
+  return `<img${src.endsWith('.svg') ? ' class="diagram"' : ''} src="${src}" alt="" width="640" height="360" loading="lazy" decoding="async">`;
 }
 
-function layout({ title, description, body, path = '/', image = '', posts, current = null }) {
-  const fullTitle = title ? `${SITE.title}: ${title}` : SITE.title;
-  const ogImage = image ? `${SITE.url}${image}` : '';
+const card = (p, heading = 'h3') => `<li class="card"><a href="${postUrl(p)}">
+  ${thumbnail(p)}
+  <div class="card-text">
+    <p class="kicker">${escapeHtml(topicById.get(p.topics[0]).title)}</p>
+    <${heading}>${escapeHtml(p.title)}</${heading}>
+    <p>${escapeHtml(p.summary)}</p>
+    <p class="card-date">${time(p.date)}</p>
+  </div>
+</a></li>`;
+const cards = (list, heading) => `<ul class="cards">\n${list.map((p) => card(p, heading)).join('\n')}\n</ul>`;
+
+const topicCard = (t, posts) => {
+  const list = posts.filter((p) => p.topics.includes(t.id));
+  if (!list.length) return '';
+  const face = posts.find((p) => p.slug === (t.face ?? t.start[0])) ?? list[list.length - 1];
+  return `<li class="topic-card"><a href="${topicUrl(t)}">
+  ${thumbnail(face)}
+  <div>
+    <h3>${escapeHtml(t.title)}</h3>
+    <p>${escapeHtml(t.text)}</p>
+    <p class="card-date">${count(list.length)}</p>
+  </div>
+</a></li>`;
+};
+const topicGrid = (posts, topics = TOPICS) => `<ul class="topic-grid">\n${topics.map((t) => topicCard(t, posts)).filter(Boolean).join('\n')}\n</ul>`;
+
+function layout({ title, description, body, path = '/', image = '', section = '', scripts = '' }) {
+  const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+  const ogImage = image && !image.endsWith('.svg') ? `${SITE.url}${image}` : '';
+  const nav = [['/', 'Home', 'home'], ['/topics/', 'Topics', 'topics'], ['/entries/', 'All entries', 'entries'], ['/about/', 'About', 'about']]
+    .map(([href, label, id]) => `<li><a href="${href}"${id === section ? ' aria-current="page"' : ''}>${label}</a></li>`)
+    .join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -154,6 +193,7 @@ function layout({ title, description, body, path = '/', image = '', posts, curre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(fullTitle)}</title>
 <meta name="description" content="${escapeHtml(description)}">
+<link rel="canonical" href="${SITE.url}${path}">
 <meta property="og:title" content="${escapeHtml(title || SITE.title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:type" content="${path.startsWith('/posts/') ? 'article' : 'website'}">
@@ -165,106 +205,136 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n<meta name="twitte
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="outer">
 <header id="header">
-  <h1><a href="/">${escapeHtml(SITE.title)}</a></h1>
-  <p class="description">${escapeHtml(SITE.tagline)}</p>
+  <p class="site-title"><a href="/">${escapeHtml(SITE.title)}</a></p>
+  <nav aria-label="Site"><ul>${nav}</ul></nav>
+  <form class="search" action="/entries/" role="search">
+    <input type="search" name="q" aria-label="Search the entries" placeholder="Search entries">
+    <button type="submit">Search</button>
+  </form>
 </header>
-<div id="content">
 <main id="main">
 ${body}
 </main>
-${sidebar(posts, current)}
-</div>
 <footer id="footer">
-  <p>CC Engine Dev Diary &middot; written and built by hand &middot; <a href="/feed.xml">RSS</a></p>
+  <p>${escapeHtml(SITE.title)} &middot; <a href="/topics/">Topics</a> &middot; <a href="/entries/">All entries</a> &middot; <a href="/about/">About the engine</a> &middot; <a href="/feed.xml">RSS feed</a></p>
 </footer>
 </div>
-</body>
+${scripts}</body>
 </html>
 `;
 }
 
-const postFooter = (post) =>
-  `<p class="post-footer">Posted on ${formatDate(post.date)}${post.tags.length ? ` &middot; Labels: ${post.tags.map((t) => `<a href="/labels/${t}/">${escapeHtml(t)}</a>`).join(', ')}` : ''}</p>`;
-
 function postPage(post, prev, next, posts) {
-  const html = makeMarked(post.slug).parse(post.body);
-  const body = `<h2 class="date-header">${dayHeader(post.date)}</h2>
+  const headings = [];
+  const html = makeMarked(post.slug, headings).parse(post.body);
+  post.headings = headings.map((h) => h.text);
+  const home = topicById.get(post.topics[0]);
+  const sections = headings.filter((h) => h.depth === 2);
+  const contents = `<ol>${sections.map((h) => `<li><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`).join('')}</ol>`;
+  // The closest entries in the same topic that are not already the previous or next one.
+  const at = posts.indexOf(post);
+  const related = posts
+    .filter((p) => p !== post && p !== prev && p !== next && p.topics.includes(home.id))
+    .sort((a, b) => (b.topics[0] === home.id) - (a.topics[0] === home.id) || Math.abs(posts.indexOf(a) - at) - Math.abs(posts.indexOf(b) - at))
+    .slice(0, 3);
+  const body = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/topics/">Topics</a> <span>/</span> <a href="${topicUrl(home)}">${escapeHtml(home.title)}</a></nav>
+<div class="post-layout">
 <article class="post">
-  <h3 class="post-title">${escapeHtml(post.title)}</h3>
-  <p class="post-summary">${escapeHtml(post.summary)}</p>
+  <header>
+    <h1>${escapeHtml(post.title)}</h1>
+    <p class="post-summary">${escapeHtml(post.summary)}</p>
+    <p class="post-meta">${time(post.date)} &middot; ${Math.max(1, Math.round(post.body.split(/\s+/).length / 220))} min read &middot; ${post.topics.map((t) => `<a href="${topicUrl(topicById.get(t))}">${escapeHtml(topicById.get(t).title)}</a>`).join(', ')}</p>
+  </header>
+  <details class="contents-inline"><summary>On this page</summary>${contents}</details>
   <div class="post-body">
 ${html}
   </div>
-  ${postFooter(post)}
 </article>
-<nav class="entry-nav">
-  ${prev ? `<a class="prev" href="/posts/${prev.slug}/"><span class="label">&laquo; Previous entry</span><span class="date">${formatDate(prev.date)}</span>${escapeHtml(prev.title)}</a>` : '<span class="prev none"><span class="label">&laquo; Previous entry</span>This is the first entry.</span>'}
-  ${next ? `<a class="next" href="/posts/${next.slug}/"><span class="label">Next entry &raquo;</span><span class="date">${formatDate(next.date)}</span>${escapeHtml(next.title)}</a>` : '<span class="next none"><span class="label">Next entry &raquo;</span>This is the latest entry.</span>'}
+<aside class="post-side"><nav aria-label="On this page"><h2>On this page</h2>${contents}</nav></aside>
+</div>
+<nav class="entry-nav" aria-label="Previous and next entry">
+  ${prev ? `<a class="prev" rel="prev" href="${postUrl(prev)}"><span class="label">&laquo; Previous entry</span>${escapeHtml(prev.title)}<span class="date">${formatDate(prev.date)}</span></a>` : '<span class="prev none"><span class="label">&laquo; Previous entry</span>This is the first entry.</span>'}
+  ${next ? `<a class="next" rel="next" href="${postUrl(next)}"><span class="label">Next entry &raquo;</span>${escapeHtml(next.title)}<span class="date">${formatDate(next.date)}</span></a>` : '<span class="next none"><span class="label">Next entry &raquo;</span>This is the latest entry.</span>'}
 </nav>
-<p class="back-home"><a href="/">Back to all entries</a></p>`;
-  return layout({ title: post.title, description: post.summary, body, path: `/posts/${post.slug}/`, image: post.cover, posts, current: post });
+${related.length ? `<section class="block"><div class="block-head"><h2>More on ${escapeHtml(home.title.charAt(0).toLowerCase() + home.title.slice(1))}</h2><a href="${topicUrl(home)}">All on this topic</a></div>\n${cards(related)}</section>` : ''}`;
+  return layout({ title: post.title, description: post.summary, body, path: postUrl(post), image: post.cover });
 }
 
-// A post as it appears on the front page and label pages: title, picture, summary and a link.
-function excerpt(p, showDate) {
-  return `${showDate ? `<h2 class="date-header">${dayHeader(p.date)}</h2>\n` : ''}<article class="post">
-  <h3 class="post-title"><a href="/posts/${p.slug}/">${escapeHtml(p.title)}</a></h3>
-  <div class="post-body">
-    ${p.cover ? `<a href="/posts/${p.slug}/"><img class="excerpt-image" src="${p.cover}" alt="" loading="lazy" decoding="async"></a>` : ''}
-    <p>${escapeHtml(p.summary)}</p>
-    <p class="read-more"><a href="/posts/${p.slug}/">Read the full entry &raquo;</a></p>
+const pick = (slugs, posts) => slugs.map((s) => posts.find((p) => p.slug === s) ?? (warnings.push(`listed entry ${s} does not exist`), null)).filter(Boolean);
+
+function homePage(posts) {
+  const newest = [...posts].reverse();
+  const body = `<section class="hero">
+  <div class="hero-text">
+    <h1>A horror engine, built from scratch</h1>
+    <p>I am building a survival-horror engine and editor in C++20 and DirectX 12, aimed at the look of modern Resident Evil games. There is no existing engine underneath: the renderer, physics, animation, editor and tools are all part of the project.</p>
+    <p>Each entry in this diary covers one piece of that work: the problem, the theory behind it, how I built it, and what the measurements said.</p>
+    <p class="hero-links"><a class="button" href="/topics/">Browse by topic</a> <a class="button" href="/about/">About the engine</a></p>
   </div>
-  ${postFooter(p)}
-</article>`;
+  <img src="/thumbs/hero.jpg" alt="A dim hallway rendered in the engine, lit by a wall lamp and a held flashlight" width="1120" height="630">
+</section>
+<section class="block"><div class="block-head"><h2>Highlights</h2></div>
+${cards(pick(HIGHLIGHTS, posts))}</section>
+<section class="block"><div class="block-head"><h2>Topics</h2><a href="/topics/">All topics</a></div>
+${topicGrid(posts, TOPICS.filter((t) => t.id !== 'project'))}</section>
+<section class="block"><div class="block-head"><h2>Latest entries</h2><a href="/entries/">All ${posts.length} entries</a></div>
+${cards(newest.slice(0, 6))}
+<p class="more">New here? <a href="${postUrl(posts[0])}">Start from the first entry</a>, from June 2026.</p></section>`;
+  return layout({ title: '', description: SITE.tagline, body, image: '/thumbs/hero.jpg', section: 'home' });
 }
 
-function listing(list) {
-  let lastDate = '';
-  return list
-    .map((p) => {
-      const html = excerpt(p, p.date !== lastDate);
-      lastDate = p.date;
-      return html;
-    })
-    .join('\n');
+function topicPage(t, posts) {
+  const list = posts.filter((p) => p.topics.includes(t.id)).reverse();
+  const start = pick(t.start, posts);
+  const body = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/topics/">Topics</a></nav>
+<header class="page-head"><h1>${escapeHtml(t.title)}</h1><p>${escapeHtml(t.text)}</p></header>
+${start.length ? `<section class="block"><div class="block-head"><h2>Start with these</h2></div>\n${cards(start)}</section>` : ''}
+<section class="block"><div class="block-head"><h2>All ${count(list.length)}, newest first</h2></div>
+${rows(list)}</section>`;
+  return layout({ title: t.title, description: t.text, body, path: topicUrl(t), image: start[0]?.cover, section: 'topics' });
 }
 
-function indexPages(posts) {
-  const newestFirst = [...posts].reverse();
-  const pages = Math.ceil(newestFirst.length / PER_PAGE);
-  const out = [];
-  for (let i = 0; i < pages; i++) {
-    const href = (n) => (n === 0 ? '/' : `/page/${n + 1}/`);
-    const intro =
-      i === 0
-        ? `<div class="welcome"><p>This diary follows the engine from its first commit in June 2026. Each entry covers one day or one feature: what I set out to do, the graphics or engine theory behind it, how I implemented it, and how I measured the result. <a href="/posts/${posts[0].slug}/">Start from the first entry</a>, or read the newest below.</p></div>\n`
-        : '';
-    const pager = `<nav class="blog-pager">
-  ${i > 0 ? `<a class="newer" href="${href(i - 1)}">&laquo; Newer posts</a>` : '<span class="newer"></span>'}
-  <span class="home">Page ${i + 1} of ${pages}</span>
-  ${i < pages - 1 ? `<a class="older" href="${href(i + 1)}">Older posts &raquo;</a>` : '<span class="older"></span>'}
-</nav>`;
-    const body = intro + listing(newestFirst.slice(i * PER_PAGE, (i + 1) * PER_PAGE)) + '\n' + pager;
-    out.push({ path: href(i), html: layout({ title: i ? `Page ${i + 1}` : '', description: SITE.tagline, body, path: href(i), image: posts[posts.length - 1].cover, posts }) });
+function topicsPage(posts) {
+  const body = `<header class="page-head"><h1>Topics</h1><p>Every entry is filed under one or more of these topics.</p></header>\n${topicGrid(posts)}`;
+  return layout({ title: 'Topics', description: 'The engine diary by topic: lighting, image quality, characters, performance and more.', body, path: '/topics/', section: 'topics' });
+}
+
+// A compact list: small picture, title, summary, date and topics.
+const row = (p) => `<li class="row" data-slug="${p.slug}" data-topics="${p.topics.join(' ')}"><a href="${postUrl(p)}">
+  ${thumbnail(p)}
+  <div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.summary)}</p><p class="card-date">${time(p.date)} &middot; ${p.topics.map((t) => escapeHtml(topicById.get(t).title)).join(', ')}</p></div>
+</a></li>`;
+const rows = (list) => `<ul class="rows">\n${list.map(row).join('\n')}\n</ul>`;
+
+function entriesPage(posts) {
+  const months = new Map();
+  for (const p of [...posts].reverse()) {
+    const key = p.date.slice(0, 7);
+    if (!months.has(key)) months.set(key, []);
+    months.get(key).push(p);
   }
-  return out;
+  const label = (key) => `${MONTHS[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`;
+  const body = `<header class="page-head"><h1>All entries</h1><p>${posts.length} entries from ${formatDate(posts[0].date)} to ${formatDate(posts[posts.length - 1].date)}, newest first.</p></header>
+<form class="filters" id="filters" role="search">
+  <label>Search <input type="search" name="q" id="q" placeholder="for example: shadows, hair, stutter" autocomplete="off"></label>
+  <label>Topic <select name="topic" id="topic"><option value="">All topics</option>${TOPICS.map((t) => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('')}</select></label>
+  <p id="found" role="status"></p>
+</form>
+<nav class="months" aria-label="Months">${[...months].map(([k, l]) => `<a href="#m${k}">${label(k)} <span>(${l.length})</span></a>`).join(' ')}</nav>
+${[...months].map(([k, l]) => `<section class="block month" id="m${k}"><div class="block-head"><h2>${label(k)}</h2></div>\n${rows(l)}</section>`).join('\n')}`;
+  return layout({ title: 'All entries', description: `All ${posts.length} entries of the engine diary, with search and topics.`, body, path: '/entries/', section: 'entries', scripts: '<script src="/entries.js" defer></script>\n' });
 }
 
-function labelPages(posts) {
-  const tags = [...new Set(posts.flatMap((p) => p.tags))];
-  return tags.map((t) => {
-    const list = [...posts].reverse().filter((p) => p.tags.includes(t));
-    const body = `<div class="status-msg">Showing ${list.length} posts with the label <strong>${escapeHtml(t)}</strong>. <a href="/">Show all posts</a></div>\n${listing(list)}`;
-    return { path: `/labels/${t}/`, html: layout({ title: `Label: ${t}`, description: `Posts labelled ${t}`, body, path: `/labels/${t}/`, posts }) };
-  });
-}
+const searchIndex = (posts) =>
+  JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, [p.title, p.summary, ...p.topics.map((t) => topicById.get(t).title), ...p.headings].join(' ').toLowerCase()])));
 
-function aboutPage(posts) {
+function aboutPage() {
   const html = makeMarked('about').parse(readFileSync(join(ROOT, 'about.md'), 'utf8'));
-  const body = `<article class="post"><h3 class="post-title">About the engine</h3><div class="post-body">${html}</div></article>`;
-  return layout({ title: 'About', description: 'What the CC Horror Engine is and how it is built.', body, path: '/about/', posts });
+  const body = `<header class="page-head"><h1>About the engine</h1></header><article class="post post-body narrow">${html}</article>`;
+  return layout({ title: 'About', description: 'What the CC Horror Engine is and how it is built.', body, path: '/about/', section: 'about' });
 }
 
 function feed(posts) {
@@ -302,13 +372,16 @@ const write = (path, html) => {
 };
 
 posts.forEach((post, i) => write(`/posts/${post.slug}/`, postPage(post, posts[i - 1], posts[i + 1], posts)));
-for (const page of indexPages(posts)) write(page.path, page.html);
-for (const page of labelPages(posts)) write(page.path, page.html);
-write('/about/', aboutPage(posts));
+write('/', homePage(posts));
+write('/entries/', entriesPage(posts));
+write('/topics/', topicsPage(posts));
+for (const t of TOPICS) if (posts.some((p) => p.topics.includes(t.id))) write(topicUrl(t), topicPage(t, posts));
+write('/about/', aboutPage());
+writeFileSync(join(DIST, 'search.json'), searchIndex(posts));
 writeFileSync(join(DIST, 'feed.xml'), feed(posts));
 writeFileSync(
   join(DIST, '404.html'),
-  layout({ title: 'Not found', description: 'Page not found', body: '<div class="status-msg">Sorry, that page does not exist. <a href="/">Back to the diary</a></div>', posts })
+  layout({ title: 'Page not found', description: 'Page not found', path: '/404', body: '<header class="page-head"><h1>Page not found</h1><p>That page does not exist. Try <a href="/topics/">the topics</a> or <a href="/entries/">all entries</a>.</p></header>' })
 );
 
 for (const w of warnings) console.warn('warning:', w);

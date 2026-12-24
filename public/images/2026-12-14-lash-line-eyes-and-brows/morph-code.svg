@@ -8,7 +8,7 @@
 <text x="555" y="112" text-anchor="end" fill="#d9c591">Exact up to 2^24 = 16,777,216</text>
 <text x="612" y="112" text-anchor="middle" fill="#8a8a84" font-size="14">low bits lost</text>
 <line x1="581" y1="152" x2="581" y2="172" stroke="#c8c8c8"/>
-<text x="600" y="190" text-anchor="end" fill="#c8c8c8">Mara after F12: 67,885 vertices × 256 = 17,378,560</text>
+<text x="600" y="190" text-anchor="end" fill="#c8c8c8">Mara with the new brows: 67,885 vertices × 256 = 17,378,560</text>
 <text x="60" y="164" fill="#8a8a84" font-size="14">0</text>
 <text x="500" y="164" text-anchor="end" fill="#8a8a84" font-size="14">20 million at the right edge</text>
 <text x="60" y="228" fill="#c8c8c8">After: the integer is the float's bits, added to the bits of 1.0f</text>

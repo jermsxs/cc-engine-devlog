@@ -1,0 +1,28 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>A network inside the solver pass</title><desc>Each pass computes forces at every point, the network turns them into moves, and a cut-back keeps surfaces from crossing; the loop repeats.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a84"/></marker></defs>
+<rect x="20" y="60" width="190" height="80" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="115.0" y="86.0" text-anchor="middle" fill="#c8c8c8" font-size="14">Forces at each point</text>
+<text x="115.0" y="105.0" text-anchor="middle" fill="#8a8a84" font-size="14">now, a pass ago, and</text>
+<text x="115.0" y="124.0" text-anchor="middle" fill="#8a8a84" font-size="14">the last movement</text>
+<rect x="265" y="60" width="190" height="80" rx="4" fill="none" stroke="#d9c591" stroke-width="1.5"/>
+<text x="360.0" y="95.5" text-anchor="middle" fill="#d9c591" font-size="14">Small network</text>
+<text x="360.0" y="114.5" text-anchor="middle" fill="#8a8a84" font-size="14">one look at neighbours</text>
+<rect x="510" y="60" width="190" height="80" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="605.0" y="95.5" text-anchor="middle" fill="#c8c8c8" font-size="14">A move per point</text>
+<text x="605.0" y="114.5" text-anchor="middle" fill="#8a8a84" font-size="14">direction and length</text>
+<rect x="510" y="220" width="190" height="80" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="605.0" y="246.0" text-anchor="middle" fill="#c8c8c8" font-size="14">Cut back</text>
+<text x="605.0" y="265.0" text-anchor="middle" fill="#8a8a84" font-size="14">no move may carry one</text>
+<text x="605.0" y="284.0" text-anchor="middle" fill="#8a8a84" font-size="14">surface through another</text>
+<rect x="20" y="220" width="190" height="80" rx="4" fill="none" stroke="#8a8a84" stroke-width="1.5"/>
+<text x="115.0" y="255.5" text-anchor="middle" fill="#c8c8c8" font-size="14">New positions</text>
+<text x="115.0" y="274.5" text-anchor="middle" fill="#8a8a84" font-size="14">forces computed again</text>
+<line x1="210" y1="100" x2="263" y2="100" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="455" y1="100" x2="508" y2="100" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="605" y1="140" x2="605" y2="218" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="508" y1="260" x2="212" y2="260" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="115" y1="218" x2="115" y2="142" stroke="#8a8a84" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="360" y="340" text-anchor="middle" fill="#8a8a84">repeated for a few passes in each step</text>
+</svg>

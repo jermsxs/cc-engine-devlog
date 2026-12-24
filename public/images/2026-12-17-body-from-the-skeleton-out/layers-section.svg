@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>Layers of the built body</title><desc>A schematic cross-section of a limb: a bone, muscle solids around it, a fat thickness over them, and the skin outside.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">A limb in section: the skin is built outward from the bone</text>
+<circle cx="230" cy="195" r="130" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<ellipse cx="230" cy="195" rx="100" ry="92" fill="none" stroke="#d9c591" stroke-width="2"/>
+<circle cx="230" cy="195" r="26" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+<line x1="314" y1="95" x2="470" y2="90" stroke="#8a8a84"/>
+<text x="480" y="95" text-anchor="start" fill="#c8c8c8">skin</text>
+<line x1="343" y1="175" x2="470" y2="155" stroke="#8a8a84"/>
+<text x="480" y="160" text-anchor="start" fill="#c8c8c8">fat: a thickness map</text>
+<line x1="317" y1="236" x2="470" y2="220" stroke="#8a8a84"/>
+<text x="480" y="225" text-anchor="start" fill="#c8c8c8">muscle solids</text>
+<line x1="245" y1="216" x2="470" y2="285" stroke="#8a8a84"/>
+<text x="480" y="290" text-anchor="start" fill="#c8c8c8">bone solid</text>
+<text x="360" y="350" text-anchor="middle" fill="#8a8a84" font-size="14">skin = merged solids pushed out by the fat thickness</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>Bisection on the turn</title><desc>A falling curve of penetration depth against turn angle, with a limit line at 3 mm and three bisection tries marked.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">Finding the least turn that clears the body (schematic)</text>
+<line x1="100" y1="300" x2="660" y2="300" stroke="#8a8a84"/><line x1="100" y1="300" x2="100" y2="70" stroke="#8a8a84"/>
+<line x1="100" y1="300" x2="100" y2="306" stroke="#8a8a84"/><text x="100" y="324" text-anchor="middle" fill="#8a8a84">0°</text>
+<line x1="287" y1="300" x2="287" y2="306" stroke="#8a8a84"/><text x="287" y="324" text-anchor="middle" fill="#8a8a84">5°</text>
+<line x1="473" y1="300" x2="473" y2="306" stroke="#8a8a84"/><text x="473" y="324" text-anchor="middle" fill="#8a8a84">10°</text>
+<line x1="660" y1="300" x2="660" y2="306" stroke="#8a8a84"/><text x="660" y="324" text-anchor="middle" fill="#8a8a84">15°</text>
+<line x1="94" y1="300" x2="100" y2="300" stroke="#8a8a84"/><text x="90" y="305" text-anchor="end" fill="#8a8a84">0</text>
+<line x1="94" y1="234" x2="100" y2="234" stroke="#8a8a84"/><text x="90" y="239" text-anchor="end" fill="#8a8a84">10</text>
+<line x1="94" y1="169" x2="100" y2="169" stroke="#8a8a84"/><text x="90" y="174" text-anchor="end" fill="#8a8a84">20</text>
+<line x1="94" y1="103" x2="100" y2="103" stroke="#8a8a84"/><text x="90" y="108" text-anchor="end" fill="#8a8a84">30</text>
+<polyline fill="none" stroke="#d9c591" stroke-width="2.5" points="100,90 119,120 137,147 156,169 175,188 193,205 212,219 231,231 249,241 268,249 287,257 305,263 324,269 343,273 361,277 380,280 399,283 417,286 436,288 455,290 473,291 492,292 511,294 529,294 548,295 567,296 585,297 604,297 623,297 641,298 660,298"/>
+<line x1="100" y1="280" x2="660" y2="280" stroke="#c8c8c8" stroke-dasharray="5 4"/>
+<text x="660" y="272" text-anchor="end" fill="#c8c8c8" font-size="14">limit: 3 mm</text>
+<circle cx="660" cy="298" r="5" fill="#c8c8c8"/>
+<circle cx="380" cy="280" r="5" fill="#c8c8c8"/>
+<circle cx="240" cy="236" r="5" fill="#c8c8c8"/>
+<text x="674" y="290" text-anchor="middle" fill="#c8c8c8">1</text>
+<text x="394" y="272" text-anchor="middle" fill="#c8c8c8">2</text>
+<text x="254" y="228" text-anchor="middle" fill="#c8c8c8">3</text>
+<text x="360" y="350" text-anchor="middle" fill="#8a8a84" font-size="13">x: turn outward   y: deepest skin inside another part (mm)</text>
+</svg>

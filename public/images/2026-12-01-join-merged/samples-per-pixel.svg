@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Georgia, serif">
+  <rect width="720" height="360" fill="#0b0b0b"/>
+  <text x="180" y="34" text-anchor="middle" font-size="16" fill="#d9c591">One sample per pixel</text>
+  <text x="540" y="34" text-anchor="middle" font-size="16" fill="#d9c591">Two samples per pixel</text>
+  <line x1="360" y1="50" x2="360" y2="330" stroke="#8a8a84" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- left: three frames -->
+  <g stroke="#c8c8c8" stroke-width="1.5" fill="none">
+    <rect x="30" y="80" width="90" height="90"/>
+    <rect x="135" y="80" width="90" height="90"/>
+    <rect x="240" y="80" width="90" height="90"/>
+  </g>
+  <g fill="#8a8a84">
+    <polygon points="30,150 120,100 120,112 30,162"/>
+    <polygon points="135,150 225,100 225,112 135,162"/>
+    <polygon points="240,150 330,100 330,112 240,162"/>
+  </g>
+  <g fill="#d9c591">
+    <circle cx="80" cy="128" r="5"/>
+    <circle cx="160" cy="95" r="5"/>
+    <circle cx="300" cy="123" r="5"/>
+  </g>
+  <g font-size="14" fill="#c8c8c8" text-anchor="middle">
+    <text x="75" y="196">frame 1: hit</text>
+    <text x="180" y="196">frame 2: miss</text>
+    <text x="285" y="196">frame 3: hit</text>
+  </g>
+  <g font-size="14" fill="#8a8a84" text-anchor="middle">
+    <text x="75" y="216">dark</text>
+    <text x="180" y="216">bright</text>
+    <text x="285" y="216">dark</text>
+  </g>
+  <text x="180" y="270" text-anchor="middle" font-size="14" fill="#c8c8c8">The leaf is narrower than the pixel,</text>
+  <text x="180" y="290" text-anchor="middle" font-size="14" fill="#c8c8c8">so the pixel flips between leaf and sky.</text>
+
+  <!-- right: three frames -->
+  <g stroke="#c8c8c8" stroke-width="1.5" fill="none">
+    <rect x="390" y="80" width="90" height="90"/>
+    <rect x="495" y="80" width="90" height="90"/>
+    <rect x="600" y="80" width="90" height="90"/>
+  </g>
+  <g fill="#8a8a84">
+    <polygon points="390,150 480,100 480,112 390,162"/>
+    <polygon points="495,150 585,100 585,112 495,162"/>
+    <polygon points="600,150 690,100 690,112 600,162"/>
+  </g>
+  <g fill="#d9c591">
+    <circle cx="420" cy="140" r="5"/><circle cx="455" cy="98" r="5"/>
+    <circle cx="520" cy="95" r="5"/><circle cx="560" cy="120" r="5"/>
+    <circle cx="640" cy="135" r="5"/><circle cx="672" cy="92" r="5"/>
+  </g>
+  <g font-size="14" fill="#c8c8c8" text-anchor="middle">
+    <text x="435" y="196">one of two hits</text>
+    <text x="540" y="196">one of two hits</text>
+    <text x="645" y="196">one of two hits</text>
+  </g>
+  <text x="540" y="270" text-anchor="middle" font-size="14" fill="#c8c8c8">Samples at the jitter offsets, coloured from</text>
+  <text x="540" y="290" text-anchor="middle" font-size="14" fill="#c8c8c8">each leaf's steady colour: the pixel stays steadier.</text>
+</svg>

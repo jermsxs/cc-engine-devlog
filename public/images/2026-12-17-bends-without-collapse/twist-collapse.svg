@@ -1,0 +1,34 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect width="720" height="360" fill="#0b0b0b"/>
+<title>Volume loss in blended skinning</title><desc>A ring of skin points blended between two bones turned 0, 90 and 180 degrees apart. The ring shrinks to 71 percent and then to a point.</desc>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">Blending two copies of a ring: the ring shrinks as the ends diverge</text>
+<circle cx="130" cy="180" r="70" fill="none" stroke="#8a8a84" stroke-dasharray="4 4"/>
+<circle cx="130" cy="180" r="70.0" fill="none" stroke="#d9c591" stroke-width="2"/>
+<circle cx="200.0" cy="180.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="179.5" cy="229.5" r="3.5" fill="#c8c8c8"/>
+<circle cx="130.0" cy="250.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="80.5" cy="229.5" r="3.5" fill="#c8c8c8"/>
+<circle cx="60.0" cy="180.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="80.5" cy="130.5" r="3.5" fill="#c8c8c8"/>
+<circle cx="130.0" cy="110.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="179.5" cy="130.5" r="3.5" fill="#c8c8c8"/>
+<text x="130" y="285" text-anchor="middle" fill="#c8c8c8">ends agree</text>
+<text x="130" y="307" text-anchor="middle" fill="#8a8a84">ring keeps its size</text>
+<circle cx="360" cy="180" r="70" fill="none" stroke="#8a8a84" stroke-dasharray="4 4"/>
+<circle cx="360" cy="180" r="49.5" fill="none" stroke="#d9c591" stroke-width="2"/>
+<circle cx="409.5" cy="180.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="395.0" cy="215.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="360.0" cy="229.5" r="3.5" fill="#c8c8c8"/>
+<circle cx="325.0" cy="215.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="310.5" cy="180.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="325.0" cy="145.0" r="3.5" fill="#c8c8c8"/>
+<circle cx="360.0" cy="130.5" r="3.5" fill="#c8c8c8"/>
+<circle cx="395.0" cy="145.0" r="3.5" fill="#c8c8c8"/>
+<text x="360" y="285" text-anchor="middle" fill="#c8c8c8">ends 90° apart</text>
+<text x="360" y="307" text-anchor="middle" fill="#8a8a84">ring 71 %</text>
+<circle cx="590" cy="180" r="70" fill="none" stroke="#8a8a84" stroke-dasharray="4 4"/>
+<circle cx="590" cy="180" r="4" fill="#d9c591"/>
+<text x="590" y="285" text-anchor="middle" fill="#c8c8c8">ends 180° apart</text>
+<text x="590" y="307" text-anchor="middle" fill="#8a8a84">ring collapses</text>
+<text x="360" y="340" text-anchor="middle" fill="#8a8a84" font-size="14">dashed: the true ring. Size of the blended ring = cos(half the angle between the ends).</text>
+</svg>

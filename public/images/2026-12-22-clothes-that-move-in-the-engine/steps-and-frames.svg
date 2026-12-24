@@ -1,0 +1,27 @@
+<svg viewBox="-40 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Georgia, serif" font-size="15">
+<rect x="-40" width="760" height="360" fill="#0b0b0b"/>
+<title>Solver steps inside display frames</title><desc>At 60 frames a second each frame holds two solver steps of 1/120 second; the skirt takes more steps when she moves faster.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a84"/></marker></defs>
+<text x="360" y="30" text-anchor="middle" fill="#c8c8c8">Fixed solver step, any frame rate</text>
+<text x="36" y="100" text-anchor="end" fill="#c8c8c8">60 fps</text>
+<line x1="40" y1="80" x2="40" y2="120" stroke="#8a8a84" stroke-width="2"/>
+<line x1="200" y1="80" x2="200" y2="120" stroke="#8a8a84" stroke-width="2"/>
+<line x1="360" y1="80" x2="360" y2="120" stroke="#8a8a84" stroke-width="2"/>
+<line x1="520" y1="80" x2="520" y2="120" stroke="#8a8a84" stroke-width="2"/>
+<line x1="680" y1="80" x2="680" y2="120" stroke="#8a8a84" stroke-width="2"/>
+<line x1="40" y1="100" x2="680" y2="100" stroke="#8a8a84"/>
+<text x="36" y="200" text-anchor="end" fill="#c8c8c8">solver</text>
+<line x1="40" y1="180" x2="40" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="120" y1="180" x2="120" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="200" y1="180" x2="200" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="280" y1="180" x2="280" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="360" y1="180" x2="360" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="440" y1="180" x2="440" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="520" y1="180" x2="520" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="600" y1="180" x2="600" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="680" y1="180" x2="680" y2="220" stroke="#d9c591" stroke-width="2"/>
+<line x1="40" y1="200" x2="680" y2="200" stroke="#d9c591"/>
+<text x="120" y="72" text-anchor="middle" fill="#8a8a84">frame</text>
+<text x="80" y="250" text-anchor="middle" fill="#d9c591">step 1/120 s</text>
+<text x="360" y="310" text-anchor="middle" fill="#8a8a84">at about 300 fps a frame holds one step at most; at 60 it holds two</text>
+</svg>

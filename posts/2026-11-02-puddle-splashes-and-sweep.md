@@ -1,86 +1,72 @@
 ---
-title: Duller puddles, footstep splashes and a CPU sweep of the woods frame
+title: Footstep splashes in puddles, and halving the woods' CPU time
 date: 2026-11-02
 order: 1
-summary: I tone down the puddle reflection, add splashes when the player walks through water, and cut the woods' CPU frame work from about 9.2 ms to 5.5 ms.
-tags: outdoors, performance, renderer
+summary: Water that ripples and splashes under the player, a calmer reflection, and caching that cut the woods' CPU frame work from 9.2 to 5.5 ms.
+topics: outdoors, performance
 cover: /images/2026-11-02-puddle-splashes-and-sweep/after-shine-game.jpg
 ---
 
-The puddles from the previous entry looked like water, but in play I found them too shiny, and I wanted them to react when I walked through them. I did both. Before merging the branch I then ran a bug and speed pass over everything it had added: the ground, the puddles and the splashes. This entry covers the reflection fix, how the splashes work, and what the sweep found.
+The woods path has puddles, and in play they had two faults. They were too shiny, and they ignored the player. A puddle that stays perfectly still while I walk through it reads as a picture painted on the ground. I fixed the shine, added splashes, and then looked at what the whole woods frame costs on the CPU, because the splash work had added more per-frame code to a frame that was already busy.
+
+> **In short**
+>
+> - **Goal:** water that looks calm and dark, and reacts when the player steps in it, without a visible cost.
+> - **Approach:** a scene setting that scales the water's reflection; ripples made by tilting the water's surface normal; a coverage mask so that splashes happen only where the shader draws water; caching of per-object data that does not change from frame to frame.
+> - **What worked:** the ripple as a normal tilt, which needs no geometry and no texture, and the per-object cache, which removed most of the CPU time.
+> - **What did not:** lowering the water's base reflectance barely changed the image, and a cheaper normal for leaves in the depth prepass saved time but changed the ambient occlusion.
+> - **Result:** shiny pixels in a near puddle fell from 0.99 % to 0.59 %, and CPU work before the frame is presented fell from about 9.2 to about 5.5 ms.
+
+![The puddle in game with the reflection at 0.4](/images/2026-11-02-puddle-splashes-and-sweep/after-shine-game.jpg "The puddle with the reflection set to 0.4. The water is still dark and mirror-smooth, and the bright patches are weaker.")
 
 ## Why the puddles were too shiny
 
-The first thing I tried was the obvious one. Water had been using the default `F0` of 0.04, the reflectance seen head-on. Water's real value is about 0.02, from its refractive index of 1.33. I changed it and roughened the water slightly, and the image barely changed.
+The obvious cause is the water's base reflectance, the fraction of light a surface reflects when seen head-on. My water used the default of 0.04. Real water is about 0.02, from its refractive index of 1.33. I changed it and roughened the water slightly, and the image barely moved.
 
 Most of the shine came from two other places.
 
-- **Fresnel at grazing angles.** On the path I see the puddles from low down and at a long distance, so the view direction is nearly parallel to the surface. At that angle every surface reflects almost everything, whatever its `F0` is. I covered the formula in the previous entry. A lower `F0` moves the head-on reflection and leaves the grazing end almost where it was.
-- **Bright sky gaps in the reflection probes.** A probe captured under a canopy contains a few very bright patches where the sky shows through. Seen at the steeper angles that appear when walking close to a puddle, these become white patches on the water.
+- **Grazing angles.** On the path I see the puddles from low down and from far away, so the view is nearly parallel to the surface. At that angle every surface reflects almost everything, whatever its head-on value is. A lower base reflectance moves the head-on end of the curve and leaves the grazing end where it was.
+- **Bright sky in the reflection probes.** A probe captured under the canopy contains a few very bright patches where the sky shows through. Seen at the steeper angles of a close view, these become white patches on the water.
 
-So I added a scene setting, `relief.waterReflection`, from 0 to 1. It scales three things together: standing water's direct specular, its ambient specular from the probes, and its SSR weight. A value of 1 leaves everything as it was, and the editor shows it as Water Reflection. The woods use 0.4. Dry ground does not use the setting, so it does not change.
+I added a scene setting, Water Reflection, from 0 to 1. It scales three things together: the water's direct specular highlight, its ambient specular from the probes, and the weight of the screen-space reflection. At 1 nothing changes, and the woods use 0.4. Dry ground ignores the setting.
 
 | Close view, editor flashlight off | Before | After |
 |---|---|---|
 | Near puddle: share of pixels with luma above 0.5 | 0.0099 | 0.0059 |
 | Far puddle: share of pixels with luma above 0.5 | 0.0242 | 0.0097 |
-| Ground beside them, mean luma | 0.208 | 0.210 |
+| Ground beside the puddles, mean luma | 0.208 | 0.210 |
 
-![The puddle in game with full reflection](/images/2026-11-02-puddle-splashes-and-sweep/before-shine-game.jpg "Before, with the reflection at 1.0. The water shows bright patches where the probe sees sky.")
+The ground beside the puddles did not change, so only the water got calmer.
 
-![The same view with the reflection at 0.4](/images/2026-11-02-puddle-splashes-and-sweep/after-shine-game.jpg "After, with the reflection at 0.4. The water is still dark and mirror-smooth and the bright patches are weaker.")
+![The same puddle with the reflection at 1.0](/images/2026-11-02-puddle-splashes-and-sweep/before-shine-game.jpg "The same view with the reflection at 1.0. The water shows bright patches where the probe sees sky.")
 
-## Footstep splashes
+## Splashes that land only on water
 
-The puddles had no response to the player. A static puddle that does not move when I walk through it reads as a decal. I wanted three things: a ring that spreads out over the water, a few droplets thrown up, and no splash on dry ground.
+A splash needs three things: a ring that spreads over the water, a few droplets thrown up, and nothing at all on dry ground.
 
-### Knowing where the water is
+The shader knows where the water is, because it works it out per pixel from the wet decal. The footsteps are tracked on the CPU, so the CPU has to decide where a splash happens. I did not want a second description of the puddle that could disagree with the first. When the first wet decal appears, a worker thread decodes the decal atlas, which takes about 0.2 s, and builds a 64 by 64 coverage mask for each wet decal from its alpha. A point's standing water is the mask value multiplied by the decal's opacity, raised the way the shader raises it. Because the formula is the same, a splash appears only where the water is visible.
 
-The shader knows where the water is, because it computes it per pixel from the wet decal. The CPU does not, and a splash has to be decided on the CPU, where the player's feet are tracked. I did not want a second description of the puddle that could disagree with the first.
+The player's walk produces a footfall every 0.75 m. The feet alternate, 0.11 m to each side and 0.1 m ahead of the camera. Nothing happens while standing or in the air. A foot splashes when the water under it is at least 0.2, and the strength follows the walking speed. At most four splashes are alive at once.
 
-`Engine/Runtime/WaterSplashes` therefore builds a 64 by 64 coverage mask for each wet decal, box-filtered from the alpha of the decal atlas. A worker thread decodes the atlas, which takes about 0.2 s, when the first wet decal appears. A point's standing water is the decal's coverage multiplied by its opacity, raised the way the shader raises it (`WetWater`). Because it uses the same formula, a splash lands only where I can see water and never on dry mud.
+### Ripples as a tilt of the normal
 
-### Footfalls
+> **Background: ripples without geometry.** A ripple on still water is a few millimetres high. Modelling it as geometry would need a mesh far finer than anything in the scene. The usual approach leaves the surface flat and changes only its normal, the direction the shader treats as "up" for that pixel. The reflection and the highlight both depend on the normal, so a tilted normal gives a visible ripple at no vertex cost. For a circular wave the height depends on the distance from the centre minus the distance the front has travelled. The tilt is the slope of that height. It points along the line away from the centre, and it is added to the surface normal before shading.
 
-The player's walk produces a footfall every 0.75 m. The feet alternate, 0.11 m to each side and 0.1 m ahead of the camera position. There is none while standing still or in the air. A foot splashes when it lands in water of at least 0.2, and the strength follows walking speed. At most four splashes are alive at once, and the newest take priority.
-
-### Ripples as a normal perturbation
-
-> **Background: ripples without geometry.** A ripple on still water is a few millimetres high. Modelling it as geometry would need a mesh far finer than anything in this scene. The usual approach is to leave the surface flat and change only its normal. The reflection, the specular highlight and the refraction all depend on the normal, so a tilted normal gives a visible ripple at no vertex cost. For a circular wave spreading from a point, the surface height is a function of the distance from the centre minus the distance the front has travelled, `h(d - c*t)`. The normal's tilt is the slope of that height, so the shader needs the derivative, `dh/dd`, and the direction away from the centre. The tilt then points outward along the ring, and it is added to the surface normal before shading. Ripples should fade with time and with distance, because the energy of a ring spreads along a longer circle.
-
-`StepRipples` in `Decals.hlsli` does exactly this. It loops over the four ripples that are alive, with the newest first, and stops at the first empty one. For each pixel it measures the distance `d` from the footfall and the distance `front` the ring has reached, which is `age * speed`. The slope is a cosine of `(d - front)` at the wavelength, multiplied by a Gaussian window, so that three or four crests follow the front and the first is the highest. It fades with `life * life` and with `1 / (1 + d * 4)`. The result is a 2D tilt that is added to the normal. A ripple runs for 1.6 s at 0.35 m/s with a wavelength of 4.5 cm. It applies to wet decals and to rain puddles. Nothing is stored in a texture. Each ripple is a position and an age in a small constant buffer, and the cost is four iterations of the loop for pixels on water.
+Each ripple is a position and an age in a small constant buffer. For every water pixel the shader measures the distance from the footfall and the distance the front has reached. The slope is a cosine of the difference, with a wavelength of 4.5 cm, multiplied by a Gaussian window, so that three or four crests follow the front and the first is the highest. It fades with the square of the remaining life and with distance, because the energy of a ring spreads along a longer circle. A ripple runs for 1.6 s at 0.35 m/s. The cost is four loop iterations for pixels on water, and nothing is stored in a texture.
 
 ![A footstep's rings, enlarged](/images/2026-11-02-puddle-splashes-and-sweep/splash-rings.jpg "A footstep in the puddle, enlarged. Faint concentric rings run out over the dark water.")
 
 ### Droplets
 
-The droplets use the rain's pass, so they are lit and fogged like rain. Each splash throws 32 droplets, drawn as 1 cm round blobs on ballistic arcs over 0.5 s. The rain pass now also runs when there is no rain but there are footsteps, and it skips the rain sheets when there are no raindrops.
-
-> **Background: particles on a ballistic arc.** A thrown droplet follows `p(t) = p0 + v0*t + 0.5*g*t^2`. Gravity is the only force, so the position is a function of the start point, the start velocity and the age. A particle that follows such an arc needs no per-frame integration. This is why a short-lived effect of this kind can be cheap: the cost is the draw of 32 small blobs, and nothing is simulated step by step.
+Each splash throws 32 droplets, drawn as 1 cm round blobs and lit and fogged like rain. A droplet follows `p(t) = p0 + v0*t + 0.5*g*t^2` for 0.5 s, so its position follows directly from its start and its age, and no simulation step is needed. The cost is the draw of 32 small blobs.
 
 ![The droplets a frame earlier, enlarged](/images/2026-11-02-puddle-splashes-and-sweep/splash-droplets.jpg "The droplets a frame earlier, enlarged. Small pale blobs lift above the rings.")
 
-### Verification
+Tests check that splashes appear only on wet decals, inside the water and not outside it, once per stride, never while standing or airborne, and never more than four at a time. In game, the exit log counts the splashes, and the frames show the rings and a faint crown of droplets.
 
-`WaterSplashesTests` is new. It checks that masks are built only for wet decals, that standing water is found inside the disc and not outside it, above it, in a faint decal or in a stain, and that a walk through a puddle splashes only in the water, once per stride. It also checks that nothing splashes while standing or airborne, that splashes expire, and that there are never more than four, newest first. In game I walked a puddle with `--spawn=20.0,1.5,16.6,33,-75 --walk-frames=60:120`. The exit log counts the splashes, and the frames show the rings and a faint crown of droplets.
+## Where the woods frame went
 
-The 1440p bench over 12 woods poses was 2.6% to 3.0% faster than the run before at every pose. That is noise, and nothing got slower. The frame-spike walk still failed on the known hitch, which had moved to frame 236 at about 16 ms and involved no shadow work. The frame with the splash caused no spike.
-
-## The bug and speed sweep
-
-Before merging the branch, I wanted a pass for bugs and speed. I read the diff of everything since master: the ground, the puddles and the splashes. A review of the same diff, done without my notes, read it separately. Then I timed the woods frame by GPU pass and, with temporary timers, by CPU section. I benched every change with an image diff.
-
-### Bugs
-
-- **Water-only probes could be skipped.** Probes blend front to back, and water-only ones were listed last. A puddle inside a full-weight room probe was already fully covered before its own probe came up, so it showed the room's reflection. They are now listed first and scaled by the water, and dry pixels start after them. The woods have no room probes over the puddles, so they look the same. The review found this.
-- **The rain pass ran 1.6 s per footstep.** That is the ripples' life, but the pass draws only the droplets, which fly for 0.5 s. It now runs only while a splash's droplets are in the air. I found this one, and so did the review.
-- **The decal library could be re-read every frame.** In a scene without a decal library, `WaterSplashes` re-read it every frame. In scenes with decals but none wet, such as the hallway and the house, it scanned every decal every frame. It now reads the library once and rescans only when the decal count changes.
-- **The splash count carried over.** It was not cleared between play sessions, so the exit log's count was wrong after the first play in the editor.
-- **`ReplaceEntities` could half-apply.** If two new entities claimed the same removed id, for example two rebuilt copies with one name, the second failed after the old entities were already gone, and there was no undo step. The first now takes the id and the second gets a new one. A new `PathToolTests` case covers it.
-
-### Where the woods frame went
-
-I measured the `path_start` pose at 1440p on an RTX 4070.
+With the splashes in, I measured the woods frame at 1440p on an RTX 4070, first on the GPU and then on the CPU.
 
 | GPU pass | ms |
 |---|---|
@@ -88,68 +74,55 @@ I measured the `path_start` pose at 1440p on an RTX 4070.
 | Lit (opaque) | 3.87 |
 | Volumetrics | 0.81 |
 | Post | 0.65 |
-| GTAO | 0.56 |
+| Ambient occlusion | 0.56 |
 
-The prepass is the largest pass. It draws about 13 million triangles, nearly all of them leaves, and runs the pixel shader 44 million times, which is 12 times per screen pixel. The objects are already drawn nearest first. I tried several changes.
+The prepass is the largest pass. It draws about 13 million triangles, nearly all of them leaves, and runs its pixel shader 44 million times, which is 12 times per screen pixel. I tried four changes.
 
-- **Wind off:** -0.05 ms. The vertex shader is not the cost.
-- **Stopping the leaves' prepass pixel shader after the alpha cut-out:** -1.45 ms. But then it writes no normals, which GTAO needs.
-- **A geometric normal instead of the normal map:** -0.6 ms. It changed GTAO on leaves everywhere, on 0.5% of pixels. I rejected it.
-- **Only the two texture taps that leaves need (`MaskedPrepassSurface`):** -0.2 ms with an identical image. I kept it.
+- **Wind off:** saved 0.05 ms, so the vertex shader is not the cost.
+- **Stopping the leaf pixel shader after the alpha cut-out:** saved 1.45 ms, but then no normals are written, and ambient occlusion needs them.
+- **A geometric normal instead of the normal map:** saved 0.6 ms but changed the occlusion on leaves, on 0.5 % of pixels everywhere. I rejected it.
+- **Sampling only the two textures leaves need:** saved 0.2 ms with an identical image. I kept it.
 
 ![The rejected change](/images/2026-11-02-puddle-splashes-and-sweep/rejected-geometric-normal-diff.jpg "Rejected: geometric normals for leaves in the prepass. Top: the frame. Bottom: the difference from before, multiplied by 8. The change is spread over the leaves' ambient occlusion.")
 
+The leaf prepass stays the largest cost. The next lever is fewer leaf pixels, not cheaper ones, and that is a larger piece of work than this pass.
+
 ### The CPU was nearly as slow as the GPU
 
-The bench reported the "record" phase at 10.4 ms against 11.0 ms on the GPU. Part of that number is the bench's serial submission waiting for the GPU, so it did not tell me where the CPU time went. I timed each section with temporary timers, which I removed afterwards.
+The benchmark reported 10.4 ms for the record phase against 11.0 ms on the GPU. Part of that figure is the benchmark's serial submission waiting for the GPU, so it did not say where the CPU time went. I timed each section with temporary timers.
+
+> **Background: why caching saves CPU time.** A renderer works out the same facts about every object on every frame: its world matrix, the inverse-transpose matrix used for normals, its bounding box in world space. For an object that does not move these are identical every frame, so recomputing them is wasted work, and the cost grows with the object count. The woods have 18,831 objects. The standard remedy is to store the result beside the object and rebuild it only when the object's transform or box changes. The risk is a stale value. The cache must be invalidated everywhere its input can change, and a missed place produces a bug that is hard to see.
 
 | CPU section (ms) | Before | After |
 |---|---|---|
 | Cascade fit (every caster's bounds) | 0.65 | 0.17 |
 | Shadow casters built (18,831 objects, 7.7k casters) | 1.23 | 0.90 |
 | Shadow casters sorted | 0.68 | 0.49 |
-| 5 faces' casters collected and hashed | 1.47 | 0.64 |
+| Casters of the 5 shadow faces collected and hashed | 1.47 | 0.64 |
 | Camera's object loop | 2.80 | 1.05 |
 | Camera's draws sorted | 1.20 | 0.20 |
 | Placements updated (new) | not present | 0.35 |
 | Everything before Present (sum) | about 9.2 | about 5.5 |
 
-> **Background: why caching saves CPU time.** A frame renderer works out the same facts about every object on every frame: its world matrix, the inverse-transpose used for normals, its bounding box in world space. For a static object these are the same every frame, so recomputing them is wasted work. The cost is proportional to the object count, and the woods have 18,831 objects. A matrix inverse is not cheap, and recomputing three times a frame for each of them adds up to milliseconds. The standard remedy is to cache the result next to the object and invalidate it when its transform or box changes. The trade-off is correctness. The cache must be invalidated in every place where the input can change, otherwise a stale value is drawn, and that bug is hard to see.
+Three changes account for most of it.
 
-Three changes account for most of the saving.
+- **Placements.** Each object's world matrix, normal matrix and bounds were built three times a frame for all 18,831 objects. They are now kept and rebuilt only when the object changes. Last frame's matrix, which motion vectors need, comes from the same store.
+- **Sort keys.** The camera's sort recomputed two keys, with a logarithm each, inside every comparison. It now sorts precomputed integer keys. The shadow casters are structs of about 120 bytes, so they are sorted as keys and laid out once.
+- **Per-face work.** Each caster's part of the shadow signature, and the upload state of its meshes, were worked out once for each of the five shadow faces. They are now worked out once per frame.
 
-- **Placements.** Each object's world matrix, normal matrix and bounds were built three times a frame, for all 18,831 objects. They are now kept and rebuilt only when the object's transform or box changes. Last frame's matrix, which the motion vectors need, comes from the same cache, and only moving objects still write the hash map.
-- **Sort keys.** The camera's sort recomputed both run keys, with a log2 each, inside every comparison. It now sorts precomputed integer keys. The shadow casters are structs of about 120 bytes, so they are sorted as keys and laid out once, and the structs are not moved during the sort.
-- **Per-face hashing.** Each caster's own part of the shadow signature, and its meshes' upload state, which is a map lookup, were worked out once for each of the five faces. They are now worked out once per frame.
+## Results
 
-### How I measure spikes
+A mean frame time hides hitches, because a 16 ms frame once in a few hundred barely moves the average. A fixed walk through the woods, replayed with the time of every frame recorded, shows them. Before the work it failed every time on a hitch of about 16 ms around frame 235. After it, the walk passed for the first time.
 
-A mean frame time hides hitches. A frame that takes 16 ms once in a few hundred frames is noticeable as a stutter and barely moves the average. The frame-spike walk, `Scripts/Check-FrameSpikes.ps1`, replays a fixed walk and records the time of every frame. It reports the mean, the 99th percentile, the worst frame and the number of spikes, and it fails above a limit of 15 ms. The bench measures a still pose, so it cannot show this kind of fault.
-
-On this track the walk had failed every time on a hitch of about 16 ms at frame 235 or 236. After the sweep it passed for the first time.
-
-| Frame-spike walk | Before | After |
+| Fixed walk through the woods | Before | After |
 |---|---|---|
 | Mean | 10.81 ms | 10.27 ms |
 | 99th percentile | not recorded | 11.51 ms |
 | Worst frame | 15.9 ms | 12.79 ms |
 | Spikes | 1 | 0 |
 
-The walk still includes a splash, once. I did not trace the hitch to one specific change.
+I did not trace the hitch to one specific change. The benchmark over 12 woods poses was 2.1 % to 4.1 % faster at 11 poses and 0.3 % slower at one. The images were identical to within 0.03 of 255, which is the temporal anti-aliasing noise between two identical runs. The house, the hallway and the kitchen, rendered against a build from before the work, were also identical and within 1.6 % in GPU time.
 
-### Verification
+Along the way I fixed a few smaller faults. Water-only reflection probes could be hidden behind a full-weight room probe, so they now come first. The rain pass ran for 1.6 s per footstep when its droplets fly for 0.5 s. The decal library was re-read every frame in scenes without wet decals.
 
-The full `ctest` passed 121 of 121, plus the new cases. In the 12-pose woods bench against the previous run, the GPU was 2.1% to 4.1% faster at 11 poses and 0.3% slower at the `fallen_tree` pose. The images were identical, with a mean difference under 0.03 of 255, which is the TAA noise between two identical runs. I also rendered the house, the hallway and the kitchen against a build from before the sweep, made in a separate worktree. The images were identical at every pose, and the GPU time was within 1.6%.
-
-![Before and after the sweep, long stretch](/images/2026-11-02-puddle-splashes-and-sweep/long-stretch-before-after.jpg "The long stretch before and after the sweep. The two frames are identical.")
-
-## Open issues
-
-- The leaf prepass is still the woods' largest pass. The real remedy is fewer leaf pixels, either by cutting the leaf geometry tighter around the alpha, or by writing only depth and a leaf id in the prepass and rebuilding normals for the winning pixels from the id. Both are larger than a sweep.
-- The CPU still builds 7.7k shadow casters each frame and interns two batch keys for each, about 0.9 ms. Caching casters per object, as I did for placements, would remove most of it.
-- `StandingWaterAt` decides splashes at mid relief height, so it can disagree with the shader at a puddle's edge. I accepted this for now.
-- The droplets are faint, because the rain's lift cap of 0.06 holds them to glints. A cap for splashes only would make them stronger.
-- A splash is visible only when I look down, because the foot is below the eye. A first-person body or a shadow would help.
-- There is no sound yet, since audio is parked.
-- Rain puddles show ripples but do not trigger a splash. Only wet decals do. Without volumetrics there are no droplets, since the rain pass needs the froxels, but the rings still show.
-- There are no splashes for the enemy or for thrown props.
+Limits remain. Splashes are visible mainly when I look down, since the foot is below the eye. The droplets are faint. Rain puddles show ripples but do not splash, and the enemy and thrown props make no splashes. There is no sound yet.

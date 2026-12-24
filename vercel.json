@@ -2,5 +2,30 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {"source": "/labels/lighting", "destination": "/topics/lighting/", "permanent": true},
+    {"source": "/labels/shadows", "destination": "/topics/lighting/", "permanent": true},
+    {"source": "/labels/materials", "destination": "/topics/materials/", "permanent": true},
+    {"source": "/labels/post-processing", "destination": "/topics/image/", "permanent": true},
+    {"source": "/labels/performance", "destination": "/topics/performance/", "permanent": true},
+    {"source": "/labels/editor", "destination": "/topics/editor/", "permanent": true},
+    {"source": "/labels/tools", "destination": "/topics/editor/", "permanent": true},
+    {"source": "/labels/ai-tooling", "destination": "/topics/editor/", "permanent": true},
+    {"source": "/labels/scene", "destination": "/topics/scenes/", "permanent": true},
+    {"source": "/labels/assets", "destination": "/topics/scenes/", "permanent": true},
+    {"source": "/labels/physics", "destination": "/topics/gameplay/", "permanent": true},
+    {"source": "/labels/gameplay", "destination": "/topics/gameplay/", "permanent": true},
+    {"source": "/labels/scripting", "destination": "/topics/gameplay/", "permanent": true},
+    {"source": "/labels/animation", "destination": "/topics/gameplay/", "permanent": true},
+    {"source": "/labels/outdoors", "destination": "/topics/outdoors/", "permanent": true},
+    {"source": "/labels/weather", "destination": "/topics/outdoors/", "permanent": true},
+    {"source": "/labels/foliage", "destination": "/topics/outdoors/", "permanent": true},
+    {"source": "/labels/architecture", "destination": "/topics/project/", "permanent": true},
+    {"source": "/labels/retrospective", "destination": "/topics/project/", "permanent": true},
+    {"source": "/labels/:label", "destination": "/topics/", "permanent": true},
+    {"source": "/page/:n", "destination": "/entries/", "permanent": true},
+    {"source": "/posts/2026-09-28-an-editor-ai-can-drive", "destination": "/posts/2026-09-28-scriptable-editor/", "permanent": true},
+    {"source": "/posts/2026-10-01-a-house-built-by-ai", "destination": "/posts/2026-10-01-building-a-house/", "permanent": true}
+  ]
 }
